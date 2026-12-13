@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-13",
+  "milestone": "M8 local technical scope only",
+  "decision": "LOCAL_DESCRIPTIVE_WORKFLOW_READY; REAL_CALIBRATION_AND_COMMERCIALIZATION_ACCEPTANCE_PENDING",
+  "backend_full_suite": {
+    "passed": 469,
+    "failed": 0,
+    "M8_tests_included_at_full_run": 23,
+    "upstream_deprecation_warnings": 1
+  },
+  "final_focused_calibration_checks": {
+    "passed": 24,
+    "failed": 0,
+    "overlaps_full_suite_not_additive": true,
+    "includes_final_expired_version_safeguard": true
+  },
+  "browser": {
+    "passed": 7,
+    "failed": 0,
+    "engine": "Chromium",
+    "isolated_fictional_QA": true,
+    "desktop_and_390px_visual_review": "PASS",
+    "body_horizontal_overflow": "NONE",
+    "synthetic_historical_clock_fixture": true,
+    "public_backdate_API": false
+  },
+  "postgres_checks": {
+    "passed": 33,
+    "failed": 0,
+    "three_fictional_scoring_snapshots_reaudited": true
+  },
+  "disposable_migration_checks": {
+    "checks": [
+      "PostgreSQL initial upgrade",
+      "Disposable schema downgrade",
+      "Schema re-upgrade to39 domain tables",
+      "M8-only downgrade preserves36 prior tables",
+      "M8 additive re-upgrade"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "application_database_touched": false
+  },
+  "domain_tables": 39,
+  "schema_head": "0006_calibration",
+  "frontend_typecheck": "PASS",
+  "docker_frontend_production_build": "PASS",
+  "fingerprints": {
+    "PCVI_version": "pive-1.1-m1.1",
+    "PCVI_sha256": "3a2affb0d1b932ef853cd2b3afec83683f3d9765ef7ab3a9184f7b7b31bd054a",
+    "PCVI_changed": false,
+    "analytics_version": "pive-analytics-1.0",
+    "analytics_sha256": "5cf44cc859a217184c073b10005cb03f69db1a4aad7ed97984112107e29bb778",
+    "analytics_changed": false,
+    "calibration_version": "pive-calibration-1.0",
+    "calibration_math_sha256": "7390ad2e0e949e810104c53479c3eb0927beef98ab45918613e85da8d5032360"
+  },
+  "local_upgrade": {
+    "all36_existing_record_counts_unchanged": true,
+    "owner_account_preserved": true,
+    "new_tables": {
+      "calibration_reports": 0,
+      "calibration_forecasts": 0,
+      "calibration_outcomes": 0
+    },
+    "main_QA_seed_or_reset": false,
+    "health": {
+      "status": "ok",
+      "milestone": "M8",
+      "rule_version": "pive-1.1-m1.1"
+    },
+    "ui_http_status": 200,
+    "unauthenticated_calibration_routes": 401,
+    "schema_revision": "0006_calibration",
+    "domain_tables": 39,
+    "live_connector_flags": {
+      "paid_research": false,
+      "outbound_n8n": false,
+      "payment_callback": false,
+      "payment_api": false
+    },
+    "real_forecasts": 0,
+    "real_outcomes": 0,
+    "independent_M7_stack_modified": false,
+    "remote_deployment": false
+  },
+  "QA_containers": "stopped; separate retained fictional QA volume",
+  "real_retained_forecasts": 0,
+  "real_retained_completed_outcomes": 0,
+  "real_20_test_calibration_acceptance": false,
+  "predictive_model_fitted": false,
+  "score_weights_or_thresholds_changed": false,
+  "permanent_aggregate_exception": false,
+  "exact_90day_original_score_followup_available_under_current_policy": false,
+  "active_requirements": 36,
+  "active_stories": 33,
+  "trace_and_document_links": "PASS",
+  "real_M4_M5_operating_acceptance": false,
+  "actual_provider_sandbox_tests": 0,
+  "external_credential_access": false,
+  "paid_api_calls": 0,
+  "github_supabase_vercel_connected": false,
+  "existing_n8n_modified": false,
+  "Hostinger_deployed": false,
+  "M7_staging_stack_modified": false,
+  "runtime_secrets_in_source_package": false,
+  "operational_risks": [
+    "Prior observed low local disk headroom and transient browser trace ENOSPC; no existing data pruned",
+    "Slow local refresh required explicit browser completion waits",
+    "Hostinger/n8n assessment, operational backup and release approval pending",
+    "No elapsed retained real outcomes; future horizon data cannot be manufactured"
+  ]
+}

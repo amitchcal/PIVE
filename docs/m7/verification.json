@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-13",
+  "milestone": "M7 local staging preparation only",
+  "decision": "LOCAL_STAGING_VERIFIED; VPS_NO_GO_PENDING_HOST_ASSESSMENT_CAPACITY_BACKUP_AND_OWNER_APPROVAL",
+  "backend": {
+    "passed": 446,
+    "failed": 0,
+    "M7_tests_included": 7,
+    "upstream_deprecation_warnings": 1
+  },
+  "browser_https": {
+    "passed": 7,
+    "failed": 0,
+    "local_test_CA_exception_in_browser": true,
+    "independent_CA_chain_and_hostname_validation": "PASS",
+    "desktop_and_390px_visual_review": "PASS",
+    "body_horizontal_overflow": "NONE"
+  },
+  "restored_postgres_checks": {
+    "passed": 27,
+    "failed": 0,
+    "three_fictional_scoring_snapshots_reaudited": true
+  },
+  "encrypted_backup": {
+    "archive": "pive-backup-20261213T110719-cb367503.pive",
+    "bytes": 388664,
+    "sha256": "e8313c18df06ab9297aded10f8a4473236524a6081b32179a64cf69d6be540dc",
+    "delete_by": "2026-12-20T11:07:19.682856+00:00",
+    "no_plaintext_dump_written": true,
+    "schema_revision": "0005_payment_validation"
+  },
+  "restore": {
+    "database": "pive_restore_m7_drill",
+    "table_hashes_match": true,
+    "earliest_expiries_preserved": true,
+    "sessions_restored": 0,
+    "immutable_update_grants": 0,
+    "schema_revision": "0005_payment_validation",
+    "elapsed_seconds": 4.847,
+    "database_not_promoted": true
+  },
+  "drill_cleanup": {
+    "offline_fictional_restore_database_removed": true,
+    "encrypted_QA_archive_removed": true,
+    "private_key_preserved_for_local_operator": true,
+    "main_database_touched": false,
+    "staging_serving_database_preserved": true
+  },
+  "application_rollback": {
+    "rollback_to_existing_M6_image_verified": true,
+    "returned_to_M7": true,
+    "all_table_hashes_unchanged": true,
+    "schema_unchanged": "0005_payment_validation",
+    "serving_database_not_restored_over": true,
+    "main_stack_modified": false,
+    "readiness_wait_used": true
+  },
+  "tls_load_probe": {
+    "requests": 120,
+    "concurrency": 8,
+    "failures": 0,
+    "duration_seconds": 31.984,
+    "requests_per_second": 3.75,
+    "latency_ms": {
+      "p50": 2085.58,
+      "p95": 2212.5,
+      "max": 2522.7
+    },
+    "tls_version": "TLSv1.3",
+    "certificate_chain_verified_with_local_CA": true,
+    "system_trust_store_changed": false,
+    "security_headers": "PASS",
+    "public_routes_only": true,
+    "hostinger_capacity_claim": false
+  },
+  "runtime_isolation": "PASS: four services; loopback-only TLS; no n8n networks",
+  "frontend_typecheck": "PASS",
+  "docker_frontend_production_build": "PASS",
+  "PCVI_rule_version": "pive-1.1-m1.1",
+  "PCVI_sha256": "3a2affb0d1b932ef853cd2b3afec83683f3d9765ef7ab3a9184f7b7b31bd054a",
+  "PCVI_unchanged_from_M1": true,
+  "M5_analytics_sha256": "5cf44cc859a217184c073b10005cb03f69db1a4aad7ed97984112107e29bb778",
+  "M5_analytics_unchanged": true,
+  "schema_head": "0005_payment_validation",
+  "domain_tables": 36,
+  "M7_schema_changes": false,
+  "local_checks": {
+    "main_all36_record_counts_unchanged": true,
+    "main_owner_account_preserved": true,
+    "main_still_M6": {
+      "status": "ok",
+      "milestone": "M6",
+      "rule_version": "pive-1.1-m1.1"
+    },
+    "staging_M7": {
+      "status": "ok",
+      "milestone": "M7",
+      "rule_version": "pive-1.1-m1.1"
+    },
+    "staging_database_ready": true,
+    "integrations_disabled_after_QA": true,
+    "monitor_exit_code": 2,
+    "monitor_current_alerts": [
+      "NO_ENCRYPTED_BACKUP",
+      "HOST_DISK_BELOW_PROPOSED_10G_HEADROOM"
+    ],
+    "no_operational_backup_claim": "QA archive deliberately removed after verified restore; production backup schedule/off-host copy pending",
+    "hostinger_accessed": false,
+    "n8n_modified": false
+  },
+  "monitor_current_alerts": [
+    "NO_ENCRYPTED_BACKUP",
+    "HOST_DISK_BELOW_PROPOSED_10G_HEADROOM"
+  ],
+  "local_host_free_disk_bytes": 2255151104,
+  "proposed_free_disk_headroom_bytes": 10737418240,
+  "performance_SLA_approved": false,
+  "RPO24h_RTO4h_approved": false,
+  "operational_backup_schedule_installed": false,
+  "operational_offhost_backup_verified": false,
+  "remote_tls_or_dns_modified": false,
+  "hostinger_assessed": false,
+  "existing_n8n_baseline_assessed": false,
+  "existing_n8n_modified": false,
+  "VPS_deployment_approved": false,
+  "VPS_deployment_performed": false,
+  "actual_provider_sandbox_tests": 0,
+  "paid_api_calls": 0,
+  "external_credentials_accessed": false,
+  "main_stack_modified": false,
+  "real_M4_acceptance": false,
+  "real_M5_acceptance": false,
+  "active_requirements": 36,
+  "active_stories": 33,
+  "trace_and_document_link_validation": "PASS",
+  "staging_state": "running with fictional QA data and normal expiry maintenance; private test CA",
+  "M8_started": false
+}

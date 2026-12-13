@@ -1,0 +1,19 @@
+{
+  "status": "OWNER_SELECTION_REQUIRED",
+  "selected_ideas": [],
+  "required_idea_count": 3,
+  "fields_for_each_idea": [
+    "name",
+    "target_buyer",
+    "problem",
+    "outcome",
+    "offer_description",
+    "proposed_price_and_currency",
+    "geography",
+    "delivery_model",
+    "acquisition_channel",
+    "known_assumptions",
+    "existing_source_links_or_file_paths"
+  ],
+  "note": "Leave unknown facts unknown. No invented purchases, interviews, qualified counts or evidence."
+}

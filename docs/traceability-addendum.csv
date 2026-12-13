@@ -1,0 +1,5 @@
+requirement_id,source,story_id,backlog_id,design_artifact,test_specification,status
+REQ-034,Owner chat 2026-12-12,US-031,BL-M2D,m2/implementation-contract.md;m2/callback-and-export-contract.md;m2/contracts/openapi.json,backend/tests/test_research.py;backend/tests/test_research_adapters.py;frontend/tests/m2.spec.ts;backend/qa_research.py,IMPLEMENTED_M2_MOCK_MANUAL; live connectors disabled and untested; M3 extensions deferred
+REQ-035,Owner chat 2026-12-12,US-032,BL-M1A,requirements-addendum.md,QA-AUTH from M0 plus owner bootstrap/recovery specifications,Email/password accepted; auth details open
+REQ-036,Owner clarification 2026-12-12,US-033,BL-M1D,decisions/owner-decisions-2026-12-12.md,Retention clock linked deletion backup expiry and no-history-exemption tests after Q-27,90 days all project data accepted; lifecycle open
+REQ-014,Owner clarification 2026-12-12,US-005,BL-M1C,requirements-addendum.md,5 purchases from 1 buyer insufficient; 4 independent buyers insufficient; 5 independent buyers eligible,Approved amendment; historical candidate artifacts not yet regenerated

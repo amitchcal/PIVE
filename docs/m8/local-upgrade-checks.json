@@ -1,0 +1,29 @@
+{
+  "all36_existing_record_counts_unchanged": true,
+  "owner_account_preserved": true,
+  "new_tables": {
+    "calibration_reports": 0,
+    "calibration_forecasts": 0,
+    "calibration_outcomes": 0
+  },
+  "main_QA_seed_or_reset": false,
+  "health": {
+    "status": "ok",
+    "milestone": "M8",
+    "rule_version": "pive-1.1-m1.1"
+  },
+  "ui_http_status": 200,
+  "unauthenticated_calibration_routes": 401,
+  "schema_revision": "0006_calibration",
+  "domain_tables": 39,
+  "live_connector_flags": {
+    "paid_research": false,
+    "outbound_n8n": false,
+    "payment_callback": false,
+    "payment_api": false
+  },
+  "real_forecasts": 0,
+  "real_outcomes": 0,
+  "independent_M7_stack_modified": false,
+  "remote_deployment": false
+}

@@ -1,0 +1,15 @@
+
+> pive-manual-evidence-mvp@1.1.0 test:e2e
+> playwright test tests/m1.spec.ts tests/m2.spec.ts tests/m3.spec.ts
+
+
+Running 4 tests using 1 worker
+
+(node:25828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\m1.spec.ts:4:1 › M1 six-screen owner journey, source review, snapshot and gate protection (35.2s)
+  ok 2 tests\m1.spec.ts:53:1 › Mobile navigation and logout protect the workspace (3.3s)
+  ok 3 tests\m2.spec.ts:3:1 › M2 approved mock extraction, pending evidence and owner-reviewed refinement (8.8s)
+  ok 4 tests\m3.spec.ts:2:1 › M3 research plan, relative trends, reviewed searches, competitor context and mobile (4.7s)
+
+  4 passed (53.9s)

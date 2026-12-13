@@ -1,0 +1,168 @@
+{
+  "id": "00000000-0000-4000-8000-000000000003",
+  "offer_id": "00000000-0000-4000-8000-000000000001",
+  "rule_version": "pive-v1-m0-candidate.1",
+  "cutoff_at": "2026-12-12T12:00:00Z",
+  "pcvi": "8",
+  "eci": "10",
+  "coverage": "10",
+  "upper_bound": "98",
+  "recommendation": "PARK",
+  "blockers": [
+    "CRITICAL_EVIDENCE_MISSING",
+    "COVERAGE_BELOW_80"
+  ],
+  "input_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "criteria": [
+    {
+      "criterion": "demand",
+      "level": 4,
+      "weight": "10",
+      "earned": "8",
+      "p": "1",
+      "r": "1",
+      "t": "1",
+      "a": "1",
+      "q": "1",
+      "evidence_ids": [
+        "00000000-0000-4000-8000-000000000002"
+      ],
+      "reason_codes": []
+    },
+    {
+      "criterion": "pain",
+      "level": null,
+      "weight": "10",
+      "earned": "0",
+      "p": "0",
+      "r": "0",
+      "t": "0",
+      "a": "0",
+      "q": "0",
+      "evidence_ids": [],
+      "reason_codes": [
+        "NO_ELIGIBLE_EVIDENCE"
+      ]
+    },
+    {
+      "criterion": "urgency",
+      "level": null,
+      "weight": "5",
+      "earned": "0",
+      "p": "0",
+      "r": "0",
+      "t": "0",
+      "a": "0",
+      "q": "0",
+      "evidence_ids": [],
+      "reason_codes": [
+        "NO_ELIGIBLE_EVIDENCE"
+      ]
+    },
+    {
+      "criterion": "existing_spend",
+      "level": null,
+      "weight": "10",
+      "earned": "0",
+      "p": "0",
+      "r": "0",
+      "t": "0",
+      "a": "0",
+      "q": "0",
+      "evidence_ids": [],
+      "reason_codes": [
+        "NO_ELIGIBLE_EVIDENCE"
+      ]
+    },
+    {
+      "criterion": "market_size",
+      "level": null,
+      "weight": "5",
+      "earned": "0",
+      "p": "0",
+      "r": "0",
+      "t": "0",
+      "a": "0",
+      "q": "0",
+      "evidence_ids": [],
+      "reason_codes": [
+        "NO_ELIGIBLE_EVIDENCE"
+      ]
+    },
+    {
+      "criterion": "differentiation",
+      "level": null,
+      "weight": "5",
+      "earned": "0",
+      "p": "0",
+      "r": "0",
+      "t": "0",
+      "a": "0",
+      "q": "0",
+      "evidence_ids": [],
+      "reason_codes": [
+        "NO_ELIGIBLE_EVIDENCE"
+      ]
+    },
+    {
+      "criterion": "reachability",
+      "level": null,
+      "weight": "10",
+      "earned": "0",
+      "p": "0",
+      "r": "0",
+      "t": "0",
+      "a": "0",
+      "q": "0",
+      "evidence_ids": [],
+      "reason_codes": [
+        "NO_ELIGIBLE_EVIDENCE"
+      ]
+    },
+    {
+      "criterion": "willingness",
+      "level": null,
+      "weight": "20",
+      "earned": "0",
+      "p": "0",
+      "r": "0",
+      "t": "0",
+      "a": "0",
+      "q": "0",
+      "evidence_ids": [],
+      "reason_codes": [
+        "NO_ELIGIBLE_EVIDENCE"
+      ]
+    },
+    {
+      "criterion": "economics",
+      "level": null,
+      "weight": "15",
+      "earned": "0",
+      "p": "0",
+      "r": "0",
+      "t": "0",
+      "a": "0",
+      "q": "0",
+      "evidence_ids": [],
+      "reason_codes": [
+        "NO_ELIGIBLE_EVIDENCE"
+      ]
+    },
+    {
+      "criterion": "repeatability",
+      "level": null,
+      "weight": "10",
+      "earned": "0",
+      "p": "0",
+      "r": "0",
+      "t": "0",
+      "a": "0",
+      "q": "0",
+      "evidence_ids": [],
+      "reason_codes": [
+        "NO_ELIGIBLE_EVIDENCE"
+      ]
+    }
+  ]
+}

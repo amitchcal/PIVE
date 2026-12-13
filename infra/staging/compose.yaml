@@ -1,0 +1,98 @@
+name: pive-m7-staging
+x-bounded: &bounded
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: json-file
+    options: {max-size: '5m', max-file: '2'}
+  pids_limit: 128
+services:
+  db:
+    <<: *bounded
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: pive_admin
+      POSTGRES_DB: pive
+      POSTGRES_PASSWORD: ${PIVE_ADMIN_PASSWORD:?Provide private staging environment}
+      PIVE_DB_PASSWORD: ${PIVE_DB_PASSWORD:?Provide private staging environment}
+    command: [postgres, -c, shared_buffers=64MB, -c, max_connections=30, -c, log_statement=none, -c, log_min_error_statement=panic]
+    mem_limit: 384m
+    cpus: 0.50
+    volumes:
+      - pive-db:/var/lib/postgresql/data
+      - ../init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+    networks: [data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U pive_admin -d pive']
+      interval: 10s
+      timeout: 3s
+      retries: 12
+  migrate:
+    build: {context: ../.., dockerfile: backend/Dockerfile}
+    environment:
+      MIGRATION_DATABASE_URL: postgresql+psycopg://pive_admin:${PIVE_ADMIN_PASSWORD}@db/pive
+    command: [alembic, upgrade, head]
+    networks: [data]
+    mem_limit: 256m
+    cpus: 0.50
+    security_opt: [no-new-privileges:true]
+    depends_on: {db: {condition: service_healthy}}
+  api:
+    <<: *bounded
+    build: {context: ../.., dockerfile: backend/Dockerfile}
+    environment:
+      DATABASE_URL: postgresql+psycopg://pive_runtime:${PIVE_DB_PASSWORD}@db/pive
+      PIVE_ORIGIN: https://localhost:3443
+      COOKIE_SECURE: 'true'
+      PIVE_ALLOW_PAID_RESEARCH: 'false'
+      PIVE_ALLOW_N8N_DISPATCH: 'false'
+      PIVE_RAZORPAY_TEST_ENABLED: 'false'
+      PIVE_RAZORPAY_TEST_API_ENABLED: 'false'
+    networks: [data, app]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: ['/tmp:size=32m,mode=1777']
+    mem_limit: 512m
+    cpus: 0.75
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+  frontend:
+    <<: *bounded
+    build: {context: ../../frontend}
+    environment: {API_INTERNAL_URL: 'http://api:8000', NEXT_TELEMETRY_DISABLED: '1'}
+    networks: [app, edge]
+    depends_on: {api: {condition: service_healthy}}
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: ['/tmp:size=32m,mode=1777']
+    mem_limit: 384m
+    cpus: 0.50
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+  proxy:
+    <<: *bounded
+    build: {context: ../.., dockerfile: infra/staging/Caddy.Dockerfile}
+    ports: ['127.0.0.1:3443:8443']
+    networks: [edge]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: {frontend: {condition: service_healthy}}
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: ['/tmp:size=16m,mode=1777']
+    mem_limit: 128m
+    cpus: 0.25
+volumes: {pive-db: {}, caddy-data: {}, caddy-config: {}}
+networks:
+  data: {internal: true}
+  app: {internal: true}
+  edge: {}

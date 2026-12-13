@@ -1,0 +1,27 @@
+{
+  "existing_record_counts_unchanged": true,
+  "existing_table_count": 32,
+  "new_domain_tables": {
+    "payment_connections": 0,
+    "payment_events": 0,
+    "payment_reconciliations": 0,
+    "payment_bindings": 0
+  },
+  "owner_account_preserved": true,
+  "main_qa_seed_or_cleanup": false,
+  "health": {
+    "status": "ok",
+    "milestone": "M6",
+    "rule_version": "pive-1.1-m1.1"
+  },
+  "ui_http_status": 200,
+  "unauthenticated_payment_routes": 401,
+  "disabled_callback": 503,
+  "main_migration": "0005_payment_validation",
+  "payment_configuration": {
+    "callback_enabled": false,
+    "outbound_provider_api_enabled": false,
+    "live_payment_creation": false
+  },
+  "remote_deployment": false
+}

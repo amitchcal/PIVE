@@ -1,0 +1,38 @@
+# External API integration and credential checklist
+
+All owner access, scopes, billing, quotas, rights and endpoints are UNVERIFIED; no credential has been requested, read, created or tested in M0. This is a baseline-derived access worksheet, not a claim of current provider entitlement. API/model versions and prices must be rechecked when the relevant milestone is authorized. Every connector starts unavailable, and supports manual import. Consumer subscriptions do not establish API billing entitlement (P0101–03).
+
+For EACH connector record: owner/account/property/project IDs (nonsecret references only), use case, official docs/API version, permitted geography/retention/content rights, approval state, exact least-privilege scope list, credential store reference, credential custodian, expiry/rotation/revocation procedure, test/live separation, quota and retry policy, pricing date/currency/tax/FX, maximum job cost, monthly limit, manual fallback, sandbox fixture result, approved live-test date and observed status. Status is unavailable/configured/tested/degraded; configured is not tested.
+
+| Connector and milestone | Required access and security evidence | Cost/rights check and manual fallback |
+|---|---|---|
+| Google Ads research and read-only insights P1 M3/M5 | OAuth client/refresh token, developer token and authorized account IDs; verify token approval/access level and read-only adapter methods | Historical metrics access/quota/terms and actual units; never ad mutations. Export keyword/campaign CSV. [Official entry](https://developers.google.com/google-ads/api) |
+| Google Trends P1 M3 | CSV first; API only with explicit approved access | Relative index, not monthly volume; save geography/window/normalization. Trends CSV fallback. [Official entry](https://trends.google.com) |
+| YouTube P1 M3 | Restricted API key or OAuth for required authorized use; project and quota record | Verify public data terms, retention, comment sampling and per-call quotas. User-exported permitted CSV/URLs. [Official entry](https://developers.google.com/youtube/v3) |
+| Gemini P1 M2 | Separate API key/project/billing; model/version and structured output/grounding availability | Verify token/tool/grounding charges and data-use settings; no Plus/Pro entitlement inference. Manual approved research export. [Official entry](https://ai.google.dev) |
+| OpenAI P1 M2 | Separate API project/key/billing; restricted project access and model allowlist | Verify extraction/structured-output support and metering; no subscription entitlement inference; no secret in prompt. Manual extraction/import. [Official entry](https://platform.openai.com/docs) |
+| Google Drive P1 M3 | OAuth least privilege restricted approved folder; verify actual scope can enforce selected-file policy | Folder/file authorization checked by backend too; file IDs/hash/revision tracked. Downloaded owner-provided files. [Official entry](https://developers.google.com/drive/api) |
+| Meta Ad Library P1 M3 | Manual URL/observation first; verify geography/category API access if later proposed | No assumed unrestricted India commercial API. User observations/links. [Official entry](https://www.facebook.com/ads/library) |
+| DataForSEO P2 optional after M3 approval | Optional account and protected credential ref; prepaid balance approval separate | Disabled by default; live endpoint/task costs, minimum balance and refunds verified before approval. Permitted keyword/SERP CSV. [Official entry](https://docs.dataforseo.com) |
+| Reviews/Reddit/marketplaces P2 optional | Explicit source-specific API/commercial rights approval, not general scraping permission | No bypass/private scraping; allowed exports or manual notes only; dedup and sample bias labelled |
+| FlexiFunnels M5 | Verify owned account, webhook/API availability and signature features; allowlisted campaign/offer IDs | No assumed API availability; UTM policy; CSV or GA4 event data (not payment proof). [Provider site](https://www.flexifunnels.com) |
+| GA4 M5 | OAuth or authorized service-account property permission; verify read-only Data API scope | Quotas, consent, retention, sampled/thresholded counts, currency/window; export traffic CSV. [Official entry](https://developers.google.com/analytics) |
+| Meta Marketing API M5 | Authorized ad account, access token lifecycle, required read insights permissions and approval | Read-only adapter; verify app-review/business access/quota/terms at implementation. Spend/click CSV. [Official entry](https://developers.facebook.com/docs/marketing-apis) |
+| Razorpay M6 | TEST key ID/secret, separate TEST webhook secret, authorized account, reconciliation endpoint permission | No live creation; raw signature/event/transaction dedup; fees/refunds/currency. Signed fixture/manual statement fallback. [Official entry](https://razorpay.com/docs) |
+| Google Forms/Sheets M5 | Export first or least-privilege authorized Sheets read access; owned file IDs | Qualified versus duplicate/unqualified respondents; private answers minimized. CSV response export. [Official entry](https://developers.google.com/workspace/sheets/api) |
+| B2B CRM/manual M5 | User-authorized export; account HMAC, proposal/invoice/payment confirmation | Won stage/intent not revenue; rights to process data verified. Manual normalized CSV |
+| Existing n8n M2 | Admin-provided endpoint and new isolated job authorization; HMAC key ref, network route; no existing workflow changes | Verify implementation path separately; no secrets/workflow export in repo; manual/mock mode until approved. [Official docs](https://docs.n8n.io) |
+
+## Credential handling acceptance checklist
+
+- [ ] Owner identifies account/project and grants only approved scopes; do not ask for plaintext secrets in chat.
+- [ ] Secret stored in encrypted n8n credential store or backend secret manager; browser stores references only. Exact manager choice remains an implementation decision; no new paid service assumed.
+- [ ] Restrict outbound adapter endpoints/methods and provider keys where supported; do not rely on a broad provider scope to enforce read-only product behavior.
+- [ ] Independent test/live credentials and webhook secrets; timestamped rotation/revocation drill; logs/exports/backups checked for leakage.
+- [ ] Quota/timeout/cache TTL/concurrency/retry ceilings configured and documented per source; eligibility recency is distinct from cache TTL.
+- [ ] Conservative cost reservation before dispatch; application monthly ₹1,500 cap; idea ₹100 target explicit override; provider-side alerts/limits where supported; daily reconciliation and delayed-usage risk recorded.
+- [ ] Research output schema, exact citations, source-date/metric/unit/geography and artifact hash validated; model agreement counts once per original source.
+- [ ] Permission denial, expiry, 429, malformed output, timeout and cost-report mismatch tested using fixtures before an approved live check.
+- [ ] Manual import path exercised and connector state correctly unavailable/degraded; no zero-demand inference.
+
+Two protocol reference checks were performed using public docs on 12 December 2026. [Google Ads introduction](https://developers.google.com/google-ads/api/docs/get-started/introduction) identifies programmatic reporting and links to access setup; it does not prove this account's approval. [Razorpay validation guide](https://razorpay.com/docs/webhooks/validate-test) supports raw-payload signature validation, duplicate event handling and unordered delivery. Other links above are PRD/provider entry points for later preflight; their current access, prices, scopes and terms were not independently validated in M0.

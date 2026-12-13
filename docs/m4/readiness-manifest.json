@@ -1,0 +1,77 @@
+{
+  "package": "PIVE_M4_readiness",
+  "M4_complete": false,
+  "standalone_application": false,
+  "contains_real_idea_evidence_or_credentials": false,
+  "use_with": "existing PIVE M3 checkout",
+  "files": [
+    {
+      "path": "backend/domain.py",
+      "sha256": "3a2affb0d1b932ef853cd2b3afec83683f3d9765ef7ab3a9184f7b7b31bd054a"
+    },
+    {
+      "path": "backend/methodology_audit.py",
+      "sha256": "fdad976e877dfaa75b76f92edac731c21db833da1a7e8eafb1d445b5bacd7299"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "sha256": "4077e657d43cb655778d80209fd9748b5ed371ec5598b3665c15f9a7b459ec41"
+    },
+    {
+      "path": "backend/tests/test_methodology_audit.py",
+      "sha256": "87e81ae901730b24d35fd8ed9b69014a5b05df82fd5edf3f247bf3234c90b978"
+    },
+    {
+      "path": "docs/decisions/M4-implementation-authorization.md",
+      "sha256": "145eb14bca8c63d71932dfdf49d7d26468989e9985166044cc77d13e91e95918"
+    },
+    {
+      "path": "docs/m1/contracts/rules.json",
+      "sha256": "45687c0dee3af05875798b61c7c2cb252a96b3b3840a47308d2b9b6913a704ea"
+    },
+    {
+      "path": "docs/m4/criterion-evidence-worksheet.csv",
+      "sha256": "73580c896c25f63be333ff846049b5577574adc091a3bde5a076e1a713510946"
+    },
+    {
+      "path": "docs/m4/disagreement-log.csv",
+      "sha256": "b8f60f7d19dba75cf327a32b1aee574c797285b13af931550658cfe947b782d5"
+    },
+    {
+      "path": "docs/m4/idea-intake.json",
+      "sha256": "c9bffa830a6a27137d718a3e6b27f804e5b7f84b55f8ec52c4f9d09e0dc231e6"
+    },
+    {
+      "path": "docs/m4/owner-audit-checklist.md",
+      "sha256": "44e334c106a830172de8fd6d6c802427a4e1107e5c909a7efb3462d5178b98a2"
+    },
+    {
+      "path": "docs/m4/prospective-rule-record.json",
+      "sha256": "42ec940b7bd341a5baa8950c2cd383467819c04da0ecef8b738f275b983e3f66"
+    },
+    {
+      "path": "docs/m4/README.md",
+      "sha256": "845ce2e6991e342179b81fdab9d230658091211930634f530776a7d901608286"
+    },
+    {
+      "path": "docs/m4/status-report.md",
+      "sha256": "92595676f0b773b3e38536252bc170fa326bce04e6bd7ed5fb9855deaeb74ee4"
+    },
+    {
+      "path": "docs/m4/technical-test-results.txt",
+      "sha256": "46337c4b7f7d645cecf28715473c9636e68778be5558f415f432e82de1fa3aeb"
+    },
+    {
+      "path": "docs/m4/verification.json",
+      "sha256": "27bf150112e23c26c72bf3bf7d34f53b7e1e084d8b78dadcd407ac830215537c"
+    },
+    {
+      "path": "docs/traceability.csv",
+      "sha256": "75d96bdb5cd51adca9e21dcb1ec2a7c4b17feeb3d01a40fc411d5449d6268b5c"
+    },
+    {
+      "path": "docs/vault/user-stories.csv",
+      "sha256": "cd7c0b94b75557ebc9f2641da351509f6e0e4f64cf1c7cc087a5d89edcabae33"
+    }
+  ]
+}

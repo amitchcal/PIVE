@@ -1,0 +1,7 @@
+{
+  "offline_fictional_restore_database_removed": true,
+  "encrypted_QA_archive_removed": true,
+  "private_key_preserved_for_local_operator": true,
+  "main_database_touched": false,
+  "staging_serving_database_preserved": true
+}

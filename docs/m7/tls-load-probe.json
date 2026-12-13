@@ -1,0 +1,18 @@
+{
+  "requests": 120,
+  "concurrency": 8,
+  "failures": 0,
+  "duration_seconds": 31.984,
+  "requests_per_second": 3.75,
+  "latency_ms": {
+    "p50": 2085.58,
+    "p95": 2212.5,
+    "max": 2522.7
+  },
+  "tls_version": "TLSv1.3",
+  "certificate_chain_verified_with_local_CA": true,
+  "system_trust_store_changed": false,
+  "security_headers": "PASS",
+  "public_routes_only": true,
+  "hostinger_capacity_claim": false
+}

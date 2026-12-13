@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-13",
+  "milestone": "M2 only",
+  "decision": "GO_LOCAL_MOCK_MANUAL; LIVE_DISABLED_UNTESTED",
+  "backend": {
+    "passed": 295,
+    "failed": 0,
+    "skipped": 0,
+    "research_tests_included": 47,
+    "upstream_deprecation_warnings": 1
+  },
+  "browser": {
+    "passed": 3,
+    "failed": 0,
+    "engine": "Chromium",
+    "database": "isolated PostgreSQL",
+    "desktop_and_390px_mobile_visual_review": "PASS"
+  },
+  "postgres_checks": {
+    "passed": 14,
+    "failed": 0
+  },
+  "disposable_migration_checks": {
+    "passed": 5,
+    "failed": 0,
+    "domain_tables": 23,
+    "application_database_rolled_back": false
+  },
+  "frontend_typecheck": "PASS",
+  "docker_frontend_production_build": "PASS",
+  "scoring_rule_version": "pive-1.1-m1.1",
+  "scoring_implementation_sha256": "3a2affb0d1b932ef853cd2b3afec83683f3d9765ef7ab3a9184f7b7b31bd054a",
+  "scoring_unchanged_from_M1": true,
+  "active_stories": 33,
+  "active_requirements": 36,
+  "trace_and_link_validation": "PASS",
+  "local_upgrade": {
+    "main_data_counts_unchanged": true,
+    "owner_account_preserved": true,
+    "qa_seed_or_cleanup_run_on_main": false,
+    "health": {
+      "status": "ok",
+      "milestone": "M2",
+      "rule_version": "pive-1.1-m1.1"
+    },
+    "ui_http_status": 200,
+    "unauthenticated_research_status": 401,
+    "remote_deployment": false
+  },
+  "qa_containers": "stopped; separate retained QA volume",
+  "live_integrations_tested": 0,
+  "paid_api_calls": 0,
+  "paid_api_spend_inr": 0,
+  "existing_n8n_modified": false,
+  "remote_deployment": false,
+  "m3_started": false
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=PIVE operations health and usage check (candidate)
+[Service]
+Type=oneshot
+User=piveops
+WorkingDirectory=/opt/pive/current
+ExecStart=/opt/pive/ops-venv/bin/python -m infra.ops.control monitor --compose /opt/pive/current/infra/production/APPROVED-compose.yaml --env /opt/pive/private/runtime.env --project pive-prod --key-file /opt/pive/private/backup.key --folder /opt/pive/backups
+NoNewPrivileges=yes
+UMask=0077

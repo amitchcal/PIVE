@@ -1,0 +1,14 @@
+{
+  "rule_version": "pive-1.1-m1.1",
+  "implementation_sha256": "3a2affb0d1b932ef853cd2b3afec83683f3d9765ef7ab3a9184f7b7b31bd054a",
+  "approved_baseline": "PRD1.1 and existing M1 owner decisions",
+  "rule_changed_by_M4": false,
+  "existing_rule_artifact": "../m1/contracts/rules.json",
+  "M4_prospective_freeze_status": "PENDING_OWNER_REPRODUCTION_AND_ACKNOWLEDGEMENT",
+  "owner_selected_score_ids": [],
+  "common_evidence_cutoff": null,
+  "owner_reviewer": null,
+  "owner_acknowledged_at": null,
+  "experiments_authorized": false,
+  "note": "Existing approved rule remains unchanged; this candidate is not an M4 owner signoff or a test/spend authorization."
+}

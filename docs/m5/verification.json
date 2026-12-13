@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-13",
+  "milestone": "M5 technical scope only",
+  "decision": "LOCAL_MANUAL_ANALYTICS_READY; REAL_OPERATING_ACCEPTANCE_PENDING_M4",
+  "backend": {
+    "passed": 404,
+    "failed": 0,
+    "M5_tests_included": 41,
+    "upstream_deprecation_warnings": 1
+  },
+  "browser": {
+    "passed": 5,
+    "failed": 0,
+    "engine": "Chromium",
+    "isolated_fictional_QA": true,
+    "desktop_and_390px_visual_review": "PASS"
+  },
+  "postgres_checks": {
+    "passed": 19,
+    "failed": 0
+  },
+  "disposable_migration_checks": {
+    "checks": [
+      "PostgreSQL initial upgrade",
+      "Disposable schema downgrade",
+      "Schema re-upgrade to32 domain tables",
+      "M5-only downgrade preserves26 prior tables",
+      "M5 additive re-upgrade"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "application_database_touched": false
+  },
+  "frontend_typecheck": "PASS",
+  "docker_frontend_production_build": "PASS",
+  "scoring_rule_version": "pive-1.1-m1.1",
+  "scoring_implementation_sha256": "3a2affb0d1b932ef853cd2b3afec83683f3d9765ef7ab3a9184f7b7b31bd054a",
+  "scoring_unchanged_from_M1": true,
+  "analytics": {
+    "PCVI_version": "pive-1.1-m1.1",
+    "PCVI_sha256": "3a2affb0d1b932ef853cd2b3afec83683f3d9765ef7ab3a9184f7b7b31bd054a",
+    "PCVI_changed": false,
+    "analytics_version": "pive-analytics-1.0",
+    "analytics_sha256": "5cf44cc859a217184c073b10005cb03f69db1a4aad7ed97984112107e29bb778"
+  },
+  "active_requirements": 36,
+  "active_stories": 33,
+  "trace_and_link_validation": "PASS",
+  "local_upgrade": {
+    "existing_record_counts_unchanged": true,
+    "owner_account_preserved": true,
+    "qa_seed_or_cleanup_run_on_main": false,
+    "new_main_experiments": 0,
+    "new_main_analytics_snapshots": 0,
+    "health": {
+      "status": "ok",
+      "milestone": "M5",
+      "rule_version": "pive-1.1-m1.1"
+    },
+    "ui_http_status": 200,
+    "unauthenticated_commercial_status": 401,
+    "main_migration": "0004_experiments_analytics",
+    "remote_deployment": false
+  },
+  "QA_containers": "stopped; separate retained volume",
+  "real_M4_acceptance": false,
+  "real_authorized_experiments": 0,
+  "browser_fixture_authorized_plans": 2,
+  "live_integrations_tested": 0,
+  "paid_api_calls": 0,
+  "paid_api_spend_inr": 0,
+  "existing_n8n_modified": false,
+  "remote_deployment": false,
+  "M6_started": false
+}

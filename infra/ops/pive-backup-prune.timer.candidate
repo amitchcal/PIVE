@@ -1,0 +1,8 @@
+[Unit]
+Description=Delete expired PIVE backups every minute; backups expire at least one hour before earliest source
+[Timer]
+OnCalendar=*-*-* *:*:00
+Persistent=true
+Unit=pive-backup-prune.service
+[Install]
+WantedBy=timers.target

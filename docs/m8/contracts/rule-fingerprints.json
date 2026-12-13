@@ -1,0 +1,10 @@
+{
+  "PCVI_version": "pive-1.1-m1.1",
+  "PCVI_sha256": "3a2affb0d1b932ef853cd2b3afec83683f3d9765ef7ab3a9184f7b7b31bd054a",
+  "PCVI_changed": false,
+  "analytics_version": "pive-analytics-1.0",
+  "analytics_sha256": "5cf44cc859a217184c073b10005cb03f69db1a4aad7ed97984112107e29bb778",
+  "analytics_changed": false,
+  "calibration_version": "pive-calibration-1.0",
+  "calibration_math_sha256": "7390ad2e0e949e810104c53479c3eb0927beef98ab45918613e85da8d5032360"
+}

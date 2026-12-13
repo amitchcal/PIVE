@@ -1,0 +1,45 @@
+{
+  "title": "Fictional consumer export example",
+  "sources": [
+    {
+      "source_ref": "fixture:consumer:monthly-searches",
+      "label": "Fictional primary source",
+      "artifact_text": "Fictional demonstration: 2000 relevant monthly searches. Not actual market demand.",
+      "observed_at": "2026-12-12T00:00:00Z",
+      "geography": "India",
+      "audience": "Electrical Engineers",
+      "criterion": "demand",
+      "metric": "Relevant monthly searches",
+      "measurement": {
+        "value": "2000",
+        "unit": "monthly_searches",
+        "verified": false,
+        "deduplicated": true
+      },
+      "limitations": "Fictional test fixture only"
+    }
+  ],
+  "claims": [
+    {
+      "source_ref": "fixture:consumer:monthly-searches",
+      "criterion": "demand",
+      "metric": "Relevant monthly searches",
+      "measurement": {
+        "value": "2000",
+        "unit": "monthly_searches",
+        "verified": false,
+        "deduplicated": true
+      },
+      "observed_at": "2026-12-12T00:00:00Z",
+      "geography": "India",
+      "audience": "Electrical Engineers",
+      "limitations": "Fictional test fixture only",
+      "excerpt": "Fictional demonstration: 2000 relevant monthly searches. Not actual market demand.",
+      "extraction_confidence": "0.5"
+    }
+  ],
+  "gaps": [
+    "Supply a separately checked original source before evidence approval"
+  ],
+  "limitations": "Example only, no live research"
+}

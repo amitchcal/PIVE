@@ -1,0 +1,24 @@
+{
+  "main_all36_record_counts_unchanged": true,
+  "main_owner_account_preserved": true,
+  "main_still_M6": {
+    "status": "ok",
+    "milestone": "M6",
+    "rule_version": "pive-1.1-m1.1"
+  },
+  "staging_M7": {
+    "status": "ok",
+    "milestone": "M7",
+    "rule_version": "pive-1.1-m1.1"
+  },
+  "staging_database_ready": true,
+  "integrations_disabled_after_QA": true,
+  "monitor_exit_code": 2,
+  "monitor_current_alerts": [
+    "NO_ENCRYPTED_BACKUP",
+    "HOST_DISK_BELOW_PROPOSED_10G_HEADROOM"
+  ],
+  "no_operational_backup_claim": "QA archive deliberately removed after verified restore; production backup schedule/off-host copy pending",
+  "hostinger_accessed": false,
+  "n8n_modified": false
+}

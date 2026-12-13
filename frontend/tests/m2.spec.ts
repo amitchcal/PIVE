@@ -1,0 +1,32 @@
+import {test,expect} from '@playwright/test';
+
+test('M2 approved mock extraction, pending evidence and owner-reviewed refinement',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');await page.getByLabel('Email',{exact:true}).fill('qa-owner@example.test');await page.getByLabel('Password',{exact:true}).fill('fictional-browser-test-password');await page.getByRole('button',{name:'Open workspace'}).click();
+ await expect(page.getByRole('heading',{name:'Portfolio',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'New idea',exact:false}).click();
+ for(const [label,value] of Object.entries({'Name':'FICTIONAL M2 Notion templates '+Date.now(),'Original Text':'Fictional generic Notion template idea','Audience':'Electrical Engineers','Problem':'Fictional repeated design documentation','Outcome':'Fictional less repeated work','Description':'Fictional template bundle','Delivery Model':'Download','Channel':'Manual outreach'}))await page.getByLabel(label,{exact:true}).fill(value);
+ await page.getByRole('button',{name:'Create idea & offer'}).click();await expect(page.getByRole('heading',{name:'Evidence',exact:true})).toBeVisible();
+ const oldOffer=await page.getByLabel('Offer version',{exact:true}).inputValue();
+ await page.getByRole('button',{name:'Research',exact:false}).first().click();
+ await expect(page.getByRole('heading',{name:'Research workflow',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Approve & reserve run'})).toBeDisabled();
+ await page.getByText('Source catalog and imported reports',{exact:true}).click();
+ const source={source_ref:'fixture:m2-browser:'+Date.now(),label:'Fictional source',artifact_text:'Fictional QA observation, not market demand.',observed_at:new Date(Date.now()-60000).toISOString(),geography:'India',audience:'Electrical Engineers',metric:'Fictional monthly searches',criterion:'demand',measurement:{value:2000,unit:'monthly_searches',verified:false,deduplicated:true},limitations:'Fictional browser data'};
+ await page.getByLabel('Research source catalog',{exact:true}).fill(JSON.stringify([source]));await page.getByLabel('Approve research run',{exact:true}).check();await page.getByRole('button',{name:'Approve & reserve run'}).click();
+ await page.getByRole('button',{name:'Dispatch approved run'}).click();
+ await expect(page.getByText('Fictional monthly searches',{exact:true})).toBeVisible({timeout:15000});
+ await page.getByLabel('Original-source verification notes').fill('Fictional source verified for browser test');await page.getByLabel('I checked the original source, metric, date, audience and geography.').check();await page.getByRole('button',{name:'Promote to pending evidence'}).click();
+ await expect(page.getByRole('status').filter({hasText:'pending review'})).toBeVisible();
+ await page.getByLabel('Research purpose',{exact:true}).selectOption('idea_refinement');await page.getByLabel('Research source catalog',{exact:true}).fill('[]');await page.getByLabel('Approve research run',{exact:true}).check();await page.getByRole('button',{name:'Approve & reserve run'}).click();await page.getByRole('button',{name:'Dispatch approved run'}).click();
+ await expect(page.getByLabel('Proposed idea wording')).toHaveCount(2,{timeout:15000});
+ const wording=page.locator('article.research-job').filter({has:page.getByText('wording',{exact:true})});
+ await wording.getByLabel('Suggestion review reason').fill('Clearer description; same offer');await wording.getByRole('button',{name:'Accept reviewed suggestion'}).click();
+ await expect(page.getByRole('status').filter({hasText:'Structured offer and score are unchanged'})).toBeVisible();await expect(page.getByLabel('Offer version',{exact:true})).toHaveValue(oldOffer);
+ const variant=page.locator('article.research-job').filter({has:page.getByText('idea variant',{exact:true})});
+ await variant.getByLabel('Proposed idea wording').fill('Notion templates for Electrical design consultants');await variant.getByLabel('Proposed idea changes').fill('{"audience":"Electrical design consultants"}');await variant.getByLabel('Suggestion review reason').fill('Approve distinct unvalidated niche for later testing');await variant.getByRole('button',{name:'Accept reviewed suggestion'}).click();
+ await expect(page.getByLabel('Offer version',{exact:true}).locator('option')).toHaveCount(2);await expect(page.getByLabel('Offer version',{exact:true})).toHaveValue(oldOffer);
+ await page.screenshot({path:'../work/m2-research-desktop.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});await expect(page.getByRole('heading',{name:'Research workflow',exact:true})).toBeVisible();await page.screenshot({path:'../work/m2-research-mobile.png',fullPage:true});
+ expect(errors).toEqual([]);
+});

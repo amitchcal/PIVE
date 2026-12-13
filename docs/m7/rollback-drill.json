@@ -1,0 +1,9 @@
+{
+  "rollback_to_existing_M6_image_verified": true,
+  "returned_to_M7": true,
+  "all_table_hashes_unchanged": true,
+  "schema_unchanged": "0005_payment_validation",
+  "serving_database_not_restored_over": true,
+  "main_stack_modified": false,
+  "readiness_wait_used": true
+}

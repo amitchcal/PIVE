@@ -1,0 +1,9 @@
+{
+  "passed": 5,
+  "failed": 0,
+  "disposable_database": "pive_m2_migration_qa",
+  "database_removed_after_checks": true,
+  "application_database_rolled_back": false,
+  "head": "0002_research_workflow",
+  "domain_tables": 23
+}

@@ -1,0 +1,4 @@
+story_id,requirement_id,enhancement_id,backlog_id,milestone,status,story,acceptance_reference
+US-031,REQ-034,ENH-04,BL-M2D,M2,IMPLEMENTED_M2_MOCK_MANUAL_LIVE_UNTESTED,As owner I can clarify or refine an idea without wording being mistaken for market evidence.,m2/implementation-contract.md;m2/backlog-status.md
+US-032,REQ-035,ENH-05 deferred OAuth,BL-M1A,M1,AUTH_MECHANISM_ACCEPTED_DETAILS_OPEN,As owner I can start with email/password login and retain a later Gmail OAuth option.,requirements-addendum.md
+US-033,REQ-036,,BL-M1D,M1 proposed,RETENTION_DURATION_SCOPE_ACCEPTED_LIFECYCLE_OPEN,As owner I can have all project data expire under a 90-day policy without hidden permanent history.,decisions/owner-decisions-2026-12-12.md

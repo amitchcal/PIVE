@@ -1,0 +1,452 @@
+{
+  "$defs": {
+    "Measurement": {
+      "additionalProperties": false,
+      "description": "A reviewed aggregate, not a claim of automatically verified source truth.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "denominator": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Denominator"
+        },
+        "sample_size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Size"
+        },
+        "unit": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "verified": {
+          "default": false,
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "deduplicated": {
+          "default": false,
+          "title": "Deduplicated",
+          "type": "boolean"
+        },
+        "qualified": {
+          "default": false,
+          "title": "Qualified",
+          "type": "boolean"
+        },
+        "neutral_comparison": {
+          "default": false,
+          "title": "Neutral Comparison",
+          "type": "boolean"
+        },
+        "credible_cost_model": {
+          "default": false,
+          "title": "Credible Cost Model",
+          "type": "boolean"
+        },
+        "matched_annual_horizon": {
+          "default": false,
+          "title": "Matched Annual Horizon",
+          "type": "boolean"
+        },
+        "acquisition_unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "visits",
+                "leads"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acquisition Unit"
+        },
+        "attributable_costs_complete": {
+          "default": false,
+          "title": "Attributable Costs Complete",
+          "type": "boolean"
+        },
+        "test_registered": {
+          "default": false,
+          "title": "Test Registered",
+          "type": "boolean"
+        },
+        "qualified_visitors": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Qualified Visitors",
+          "type": "integer"
+        },
+        "target_accounts": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Target Accounts",
+          "type": "integer"
+        },
+        "discoveries": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Discoveries",
+          "type": "integer"
+        },
+        "proposals": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Proposals",
+          "type": "integer"
+        },
+        "independent_buyers": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Independent Buyers"
+        },
+        "buyer_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "title": "Buyer Refs",
+          "type": "array"
+        },
+        "reconciled_through": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reconciled Through"
+        },
+        "net_revenue": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Net Revenue"
+        },
+        "contribution": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contribution"
+        },
+        "costs_documented": {
+          "default": false,
+          "title": "Costs Documented",
+          "type": "boolean"
+        },
+        "cost_basis": {
+          "default": "conservative_estimate",
+          "enum": [
+            "actual",
+            "conservative_estimate"
+          ],
+          "title": "Cost Basis",
+          "type": "string"
+        },
+        "cohort_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Cohort Ids",
+          "type": "array"
+        },
+        "successful_cohort_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Successful Cohort Ids",
+          "type": "array"
+        },
+        "cohort_buyer_refs": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Cohort Buyer Refs",
+          "type": "object"
+        },
+        "cohort_contributions": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Cohort Contributions",
+          "type": "object"
+        },
+        "cohort_exposures": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Cohort Exposures",
+          "type": "object"
+        },
+        "cohort_discoveries": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Cohort Discoveries",
+          "type": "object"
+        },
+        "cohort_proposals": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Cohort Proposals",
+          "type": "object"
+        },
+        "cohort_min_buyers": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cohort Min Buyers"
+        },
+        "success_policy": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Success Policy",
+          "type": "string"
+        },
+        "limitations": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Limitations",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "offer_id": {
+      "title": "Offer Id",
+      "type": "string"
+    },
+    "criterion": {
+      "enum": [
+        "demand",
+        "pain",
+        "urgency",
+        "existing_spend",
+        "market_size",
+        "differentiation",
+        "reachability",
+        "willingness",
+        "economics",
+        "repeatability"
+      ],
+      "title": "Criterion",
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "source_ref": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Source Ref",
+      "type": "string"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "retrieved_at": {
+      "format": "date-time",
+      "title": "Retrieved At",
+      "type": "string"
+    },
+    "geography": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Geography",
+      "type": "string"
+    },
+    "audience": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Audience",
+      "type": "string"
+    },
+    "metric": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Metric",
+      "type": "string"
+    },
+    "measurement": {
+      "$ref": "#/$defs/Measurement"
+    },
+    "excerpt": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Excerpt",
+      "type": "string"
+    },
+    "extraction_method": {
+      "default": "manual",
+      "maxLength": 80,
+      "title": "Extraction Method",
+      "type": "string"
+    },
+    "limitations": {
+      "maxLength": 3000,
+      "minLength": 1,
+      "title": "Limitations",
+      "type": "string"
+    },
+    "duplicate_group": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Duplicate Group",
+      "type": "string"
+    },
+    "supersedes_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes Id"
+    },
+    "origin_expires_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Origin Expires At"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Currency"
+    }
+  },
+  "required": [
+    "offer_id",
+    "criterion",
+    "source",
+    "source_ref",
+    "observed_at",
+    "retrieved_at",
+    "geography",
+    "audience",
+    "metric",
+    "measurement",
+    "excerpt",
+    "limitations"
+  ],
+  "title": "EvidenceInput",
+  "type": "object"
+}

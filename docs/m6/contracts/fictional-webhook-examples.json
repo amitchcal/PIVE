@@ -1,0 +1,39 @@
+{
+  "notice": "Fictional local QA examples only. Do not use a live account or secret. Sign exact UTF-8 bytes at send time; event header ID must be unique. Dates expire under the 90-day source policy.",
+  "capture": {
+    "entity": "event",
+    "account_id": "acc_Fictional",
+    "event": "payment.captured",
+    "created_at": 1797159313,
+    "payload": {
+      "payment": {
+        "entity": {
+          "entity": "payment",
+          "id": "pay_One",
+          "amount": 10000,
+          "currency": "INR",
+          "status": "captured",
+          "captured": true
+        }
+      }
+    }
+  },
+  "partial_refund": {
+    "entity": "event",
+    "account_id": "acc_Fictional",
+    "event": "refund.processed",
+    "created_at": 1797159313,
+    "payload": {
+      "refund": {
+        "entity": {
+          "entity": "refund",
+          "id": "rfnd_One",
+          "amount": 2500,
+          "currency": "INR",
+          "status": "processed",
+          "payment_id": "pay_One"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=PIVE encrypted database backup (candidate; approval required before installation)
+[Service]
+Type=oneshot
+User=piveops
+WorkingDirectory=/opt/pive/current
+ExecStart=/opt/pive/ops-venv/bin/python -m infra.ops.control backup --compose /opt/pive/current/infra/production/APPROVED-compose.yaml --env /opt/pive/private/runtime.env --project pive-prod --key-file /opt/pive/private/backup.key --folder /opt/pive/backups
+NoNewPrivileges=yes
+UMask=0077

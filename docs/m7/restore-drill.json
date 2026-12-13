@@ -1,0 +1,1 @@
+{"database": "pive_restore_m7_drill", "table_hashes_match": true, "earliest_expiries_preserved": true, "sessions_restored": 0, "immutable_update_grants": 0, "schema_revision": "0005_payment_validation", "elapsed_seconds": 4.847, "database_not_promoted": true}

@@ -1,0 +1,12 @@
+.venv
+.env
+.env.*
+frontend/node_modules
+frontend/.next
+work
+.git
+docs
+*.docx
+*.md
+__pycache__
+.pytest_cache

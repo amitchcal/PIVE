@@ -1,0 +1,3 @@
+# M5 technical authorization before M4 acceptance
+
+The owner requested “Start M5” on13 December2026 after being told that M4 needs three real selections/sources and independent owner acceptance. This is explicit authority to implement/test local M5 software ahead of the normal M4 dependency; it is not M4 acceptance, actual experiment/spend permission or permission to acquire credentials/deploy/modify existing n8n workflows. Real plan authorization remains gated by retained M4 audits and owner acknowledgements. Only fictional plans/financial fixtures are used in QA. At least two real authorized plans and real commercial acceptance remain pending. M6–M8 are not authorized.

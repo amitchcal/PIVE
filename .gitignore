@@ -1,0 +1,27 @@
+.venv/
+node_modules/
+.next/
+.env
+.env.local
+.env.*.local
+*.db
+*.db-*
+__pycache__/
+.pytest_cache/
+work/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+
+# Deployment secrets and private recovery material
+.env*
+!.env.example
+!**/.env.example
+*.key
+*.pem
+*.pfx
+*.pive
+*.crt
+*.zip
+*.docx

@@ -1,0 +1,1 @@
+{"checks": ["PostgreSQL initial upgrade", "Disposable schema downgrade", "Schema re-upgrade to13 domain tables"], "passed": 3, "failed": 0, "application_database_touched": false}

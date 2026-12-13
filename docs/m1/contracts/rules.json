@@ -1,0 +1,263 @@
+{
+  "version": "pive-1.1-m1.1",
+  "status": "IMPLEMENTED_OWNER_APPROVED_M1",
+  "authoritative_semantics": "../../PRD.md",
+  "open_decisions": "../../decisions/M1-implementation-authorization.md",
+  "arithmetic": "exact decimal/rational; classify before display rounding",
+  "weights": {
+    "demand": 10,
+    "pain": 10,
+    "urgency": 5,
+    "existing_spend": 10,
+    "market_size": 5,
+    "differentiation": 5,
+    "reachability": 10,
+    "willingness": 20,
+    "economics": 15,
+    "repeatability": 10
+  },
+  "criteria": [
+    {
+      "id": "demand",
+      "weight": 10,
+      "type": "consumer",
+      "boundary_values": [
+        0,
+        1,
+        100,
+        500,
+        2000,
+        10000
+      ],
+      "eligibility": "verified deduplicated monthly relevant searches",
+      "classifier": "highest index whose lower_bound <= integer value"
+    },
+    {
+      "id": "demand",
+      "weight": 10,
+      "type": "b2b",
+      "boundary_values": [
+        0,
+        1,
+        10,
+        30,
+        100,
+        300
+      ],
+      "eligibility": "verified reachable accounts",
+      "classifier": "highest index whose lower_bound <= integer value"
+    },
+    {
+      "id": "pain",
+      "weight": 10,
+      "type": "all",
+      "boundary_values": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "eligibility": "qualified interviews >=10; rating >=4/5",
+      "classifier": "0 if ratio==0 else 1+count(boundaries[1:] <= ratio)"
+    },
+    {
+      "id": "urgency",
+      "weight": 5,
+      "type": "all",
+      "boundary_values": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "eligibility": "qualified interviews >=10; needs within 90 days",
+      "classifier": "0 if ratio==0 else 1+count(boundaries[1:] <= ratio)"
+    },
+    {
+      "id": "existing_spend",
+      "weight": 10,
+      "type": "all",
+      "boundary_values": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "eligibility": "At least10 qualified buyers; verified paid alternative within180 days by default",
+      "classifier": "0 if ratio==0 else 1+count(boundaries[1:] <= ratio)"
+    },
+    {
+      "id": "market_size",
+      "weight": 5,
+      "type": "all",
+      "boundary_values": [
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "eligibility": "credible reach and annual cost model; break-even denominator >0",
+      "classifier": "count(boundary <= ratio)"
+    },
+    {
+      "id": "differentiation",
+      "weight": 5,
+      "type": "all",
+      "boundary_values": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "eligibility": "neutral offer comparison, qualified buyers >=10",
+      "classifier": "0 if ratio==0 else 1+count(boundaries[1:] <= ratio)"
+    },
+    {
+      "id": "reachability",
+      "weight": 10,
+      "type": "all",
+      "boundary_values": [
+        0.5,
+        0.8,
+        1,
+        1.5,
+        2
+      ],
+      "eligibility": "qualified visits OR leads >=20; planned allowable cost >0",
+      "classifier": "5-count(boundary < ratio)"
+    },
+    {
+      "id": "willingness",
+      "weight": 20,
+      "type": "consumer",
+      "boundary_values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "eligibility": "valid adequately exposed test; reconciled independent net paid buyers",
+      "classifier": "highest index whose lower_bound <= integer value"
+    },
+    {
+      "id": "willingness",
+      "weight": 20,
+      "type": "b2b",
+      "boundary_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "eligibility": "valid adequately exposed test; reconciled independent paid accounts",
+      "classifier": "highest index whose lower_bound <= integer value"
+    },
+    {
+      "id": "economics",
+      "weight": 15,
+      "type": "all",
+      "boundary_values": [
+        0,
+        0.05,
+        0.1,
+        0.2,
+        0.35
+      ],
+      "eligibility": "At least5 independent consumer buyers or2 B2B accounts; positive net revenue; documented actual/conservative costs; preregistered, exposed, reconciled evidence",
+      "classifier": "count(boundary < ratio)"
+    },
+    {
+      "id": "repeatability",
+      "weight": 10,
+      "type": "all",
+      "boundary_values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "eligibility": "valid independent cohorts; frozen success policy; no repeated buyers",
+      "classifier": "null if tested<2 and successes==0; 0 if tested>=2 and successes==0; 1 if tested==1 and successes==1; 2 if tested>=2 and successes==1; min(5,successes+1) otherwise"
+    }
+  ],
+  "unknown": "null, earned 0, coverage contribution 0, quality contribution 0, explicit reason",
+  "formulas": {
+    "pcvi": "sum(weight*level/5 for nonnull level)",
+    "coverage": "sum(weight for nonnull level)",
+    "upper_bound": "pcvi+100-coverage",
+    "eci": "sum(weight*(P+R+T+A)/4 for eligible scored bundle)"
+  },
+  "quality": {
+    "grades": [
+      0,
+      0.5,
+      1
+    ],
+    "recency_days": {
+      "search": 90,
+      "competition": 90,
+      "interview": 180,
+      "experiment": 90
+    },
+    "transactions": "reconciled through score cutoff",
+    "near_expiry_fraction": 0.75
+  },
+  "decision_order": [
+    "PARK",
+    "NO_GO_ELIGIBLE",
+    "GO_SCALE_ELIGIBLE",
+    "GO_PILOT_ELIGIBLE",
+    "PIVOT"
+  ],
+  "gates": {
+    "park": {
+      "coverage_lt": 80,
+      "missing_critical": true
+    },
+    "pilot": {
+      "pcvi_gte": 75,
+      "eci_gte": 70,
+      "coverage_gte": 90,
+      "willingness_gte": 4,
+      "economics_gte": 3,
+      "valid_paid_cohort": true,
+      "readiness": true,
+      "reconciled": true,
+      "owner_approved": true
+    },
+    "scale": {
+      "pcvi_gte": 85,
+      "eci_gte": 80,
+      "coverage_eq": 100,
+      "willingness_gte": 4,
+      "economics_gte": 3,
+      "repeatability_gte": 3,
+      "realized_positive_contribution": true,
+      "readiness": true,
+      "reconciled": true,
+      "owner_approved": true
+    },
+    "no_go": "two valid failed tests of same offer; no feasible change; owner approval"
+  },
+  "proposed_policy_dependencies": [],
+  "implementation_sha256": "3a2affb0d1b932ef853cd2b3afec83683f3d9765ef7ab3a9184f7b7b31bd054a",
+  "implementation": "../../../backend/domain.py",
+  "approval": "Separate owner decision; numerical eligibility does not grant spending/deployment approval",
+  "retention": {
+    "days": 90,
+    "clock": "creation",
+    "derived_expiry": "earliest_source_expiry",
+    "code_and_specifications": "excluded_by_owner_approval",
+    "external_exports": "owner must delete at embedded record expiry"
+  }
+}

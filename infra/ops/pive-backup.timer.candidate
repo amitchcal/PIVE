@@ -1,0 +1,8 @@
+[Unit]
+Description=Proposed PIVE daily backup; RPO24h requires owner acceptance and operational verification
+[Timer]
+OnCalendar=*-*-* 02:15:00 UTC
+Persistent=true
+Unit=pive-backup.service
+[Install]
+WantedBy=timers.target

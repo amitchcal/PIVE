@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "PostgreSQL initial upgrade",
+    "Disposable schema downgrade",
+    "Schema re-upgrade to39 domain tables",
+    "M8-only downgrade preserves36 prior tables",
+    "M8 additive re-upgrade"
+  ],
+  "passed": 5,
+  "failed": 0,
+  "application_database_touched": false
+}

@@ -1,0 +1,8 @@
+[Unit]
+Description=PIVE five minute health/usage check; owner alert routing must be approved
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Unit=pive-monitor.service
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-12",
+  "milestone": "M1 only",
+  "decision": "GO_LOCAL_MANUAL_MVP",
+  "backend": {
+    "passed": 243,
+    "failed": 0,
+    "skipped": 0,
+    "numeric_boundary_vectors_included": 158,
+    "upstream_deprecation_warnings": 1
+  },
+  "browser": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "engine": "Chromium",
+    "database": "PostgreSQL",
+    "journeys": [
+      "six-screen owner/source/score/decision/settings",
+      "mobile navigation/logout"
+    ]
+  },
+  "postgres_checks": {
+    "passed": 10,
+    "failed": 0
+  },
+  "disposable_migration_checks": {
+    "passed": 3,
+    "failed": 0,
+    "application_database_rolled_back": false
+  },
+  "frontend_typecheck": "PASS",
+  "frontend_production_build": "PASS",
+  "compose": "PASS_LOCALHOST_ONLY",
+  "visual_review": "desktop and390px mobile screenshots inspected",
+  "qa_cleanup": {
+    "fictional_ideas_removed": 6,
+    "qa_owner_removed": true,
+    "real_owner_data_touched": false,
+    "ready_for_owner_bootstrap": true
+  },
+  "local_url": "http://localhost:3000",
+  "owner_setup_required": true,
+  "active_stories": 33,
+  "active_requirements": 36,
+  "trace_and_link_validation": "PASS",
+  "live_integrations_tested": 0,
+  "remote_deployment": false,
+  "n8n_modified": false,
+  "paid_service_purchases": 0,
+  "m2_started": false
+}

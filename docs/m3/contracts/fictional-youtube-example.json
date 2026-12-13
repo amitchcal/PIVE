@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "id": "fixture1234",
+      "snippet": {
+        "title": "Fictional public video, not real activity"
+      },
+      "statistics": {
+        "viewCount": "100",
+        "commentCount": "2"
+      }
+    }
+  ]
+}

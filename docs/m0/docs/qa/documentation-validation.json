@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-12",
+  "scope": "M0 static documentation validation only",
+  "checks": [
+    {
+      "check": "source_sha256",
+      "result": "PASS",
+      "detail": "Original DOCX unchanged"
+    },
+    {
+      "check": "full_source_body_conversion",
+      "result": "PASS",
+      "detail": "213 nonempty body paragraphs compared in original order"
+    },
+    {
+      "check": "source_auxiliary_content",
+      "result": "PASS",
+      "detail": "Header/footer recorded; no footnotes/endnotes/comments/media parts"
+    },
+    {
+      "check": "source_tracked_changes",
+      "result": "PASS",
+      "detail": "No tracked insertions/deletions requiring alternate reading"
+    },
+    {
+      "check": "requirements_trace_coverage",
+      "result": "PASS",
+      "detail": "33 requirements have story/design/test trace rows"
+    },
+    {
+      "check": "story_reference_integrity",
+      "result": "PASS",
+      "detail": "30 unique stories; all requirement/story references resolve"
+    },
+    {
+      "check": "backlog_reference_integrity",
+      "result": "PASS",
+      "detail": "All trace matrix backlog IDs exist"
+    },
+    {
+      "check": "local_document_links",
+      "result": "PASS",
+      "detail": "All Markdown and trace design links resolve"
+    },
+    {
+      "check": "api_internal_references",
+      "result": "PASS",
+      "detail": "All schema refs and required path parameters resolve"
+    },
+    {
+      "check": "api_operation_identity",
+      "result": "PASS",
+      "detail": "58 unique operations on37 paths; no full OpenAPI standards validator used"
+    },
+    {
+      "check": "json_schema_validity",
+      "result": "PASS",
+      "detail": "58 component schemas satisfy JSON Schema2020-12 schema checks"
+    },
+    {
+      "check": "score_example_conformance",
+      "result": "PASS",
+      "detail": "Complete ten-criterion fictional score example conforms"
+    },
+    {
+      "check": "baseline_scoring_arithmetic",
+      "result": "PASS",
+      "detail": "Weights100; fictional PCVI72; uniform-q ECI75"
+    },
+    {
+      "check": "scoring_case_inventory",
+      "result": "PASS",
+      "detail": "319 unique expected-result specifications, all ten criteria represented; not application execution"
+    },
+    {
+      "check": "numeric_boundary_fixture_audit",
+      "result": "PASS",
+      "detail": "158 count/ratio expected labels independently rechecked using exact decimals"
+    },
+    {
+      "check": "financial_fixture_arithmetic",
+      "result": "PASS",
+      "detail": "Net8100; contribution4000; CAC300; conversion.025; ROAS5.4; break-even5 at per-buyer contribution800"
+    },
+    {
+      "check": "schema_reference_inventory",
+      "result": "PASS",
+      "detail": "31 unique declarative tables; every FK target table exists; SQL not applied or execution-validated"
+    }
+  ],
+  "summary": {
+    "passed": 17,
+    "failed": 0,
+    "application_tests_executed": 0,
+    "specified_test_cases": 319,
+    "live_integrations_tested": 0
+  }
+}

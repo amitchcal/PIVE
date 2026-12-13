@@ -1,0 +1,74 @@
+{
+  "M1_guards_and_fictional_snapshot_audits": {
+    "checks": [
+      {
+        "check": "runtime_role",
+        "result": "PASS",
+        "detail": "pive_runtime"
+      },
+      {
+        "check": "migration_version_table_exists",
+        "result": "PASS"
+      },
+      {
+        "check": "no_runtime_ddl",
+        "result": "PASS"
+      },
+      {
+        "check": "no_runtime_snapshot_update",
+        "result": "PASS"
+      },
+      {
+        "check": "snapshot_update_and_delete_guards",
+        "result": "PASS",
+        "detail": 2
+      },
+      {
+        "check": "independent_seed_snapshot_audit",
+        "result": "PASS",
+        "idea": "FICTIONAL \u2014 AI for solopreneurs",
+        "expected": "0 PCVI /0 ECI /0 coverage /100 upper /PARK"
+      },
+      {
+        "check": "independent_seed_snapshot_audit",
+        "result": "PASS",
+        "idea": "FICTIONAL \u2014 AI Academy for executives",
+        "expected": "0 PCVI /0 ECI /0 coverage /100 upper /PARK"
+      },
+      {
+        "check": "independent_seed_snapshot_audit",
+        "result": "PASS",
+        "idea": "FICTIONAL \u2014 Industry automation diagnostic",
+        "expected": "0 PCVI /0 ECI /0 coverage /100 upper /PARK"
+      },
+      {
+        "check": "runtime_update_rejected",
+        "result": "PASS",
+        "detail": "Probe rejected and transaction rolled back; fixture unchanged"
+      },
+      {
+        "check": "premature_delete_rejected",
+        "result": "PASS",
+        "detail": "Probe rejected and transaction rolled back; fixture unchanged"
+      }
+    ],
+    "passed": 10,
+    "failed": 0
+  },
+  "M5_commercial_guards": {
+    "passed": 9,
+    "failed": 0,
+    "checks": [
+      "Hand financial fixture:480 INR revenue,230 INR contribution,5 independent buyers",
+      "No runtime UPDATE on experiments",
+      "No runtime UPDATE on cohorts",
+      "No runtime UPDATE on experiment_events",
+      "No runtime UPDATE on commercial_imports",
+      "No runtime UPDATE on commercial_records",
+      "No runtime UPDATE on analytics_snapshots",
+      "Snapshot mutation/premature delete rejected and rolled back",
+      "Snapshot mutation/premature delete rejected and rolled back"
+    ],
+    "database": "isolated fictional M5 QA only"
+  }
+}

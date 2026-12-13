@@ -1,0 +1,14 @@
+# Candidate only: use after Hostinger/proxy assessment and explicit deployment approval.
+# Do not bind 80/443 if an existing n8n proxy owns them. Adapt its approved route instead.
+{
+    admin off
+    email {$PIVE_TLS_EMAIL}
+}
+{$PIVE_DOMAIN} {
+    header Strict-Transport-Security "max-age=31536000"
+    header -Server
+    request_body {
+        max_size 11MB
+    }
+    reverse_proxy frontend:3000
+}

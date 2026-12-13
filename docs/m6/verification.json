@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-13",
+  "milestone": "M6 technical test-only scope",
+  "decision": "LOCAL_TEST_LEDGER_READY; ACTUAL_PROVIDER_SANDBOX_ACCEPTANCE_PENDING",
+  "backend": {
+    "passed": 439,
+    "failed": 0,
+    "M6_tests_included": 35,
+    "upstream_deprecation_warnings": 1
+  },
+  "final_export_and_payment_regression": {
+    "passed": 55,
+    "failed": 0
+  },
+  "browser": {
+    "passed": 6,
+    "failed": 0,
+    "engine": "Chromium",
+    "fictional_isolated_QA": true,
+    "desktop_and_390px_visual_review": "PASS",
+    "body_horizontal_overflow": "NONE"
+  },
+  "postgres_checks": {
+    "passed": 27,
+    "failed": 0,
+    "three_fictional_scoring_snapshots_reaudited": true
+  },
+  "disposable_migration_checks": {
+    "checks": [
+      "PostgreSQL initial upgrade",
+      "Disposable schema downgrade",
+      "Schema re-upgrade to36 domain tables",
+      "M6-only downgrade preserves32 prior tables",
+      "M6 additive re-upgrade"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "application_database_touched": false
+  },
+  "domain_tables": 36,
+  "frontend_typecheck": "PASS",
+  "docker_frontend_production_build": "PASS",
+  "PCVI_rule_version": "pive-1.1-m1.1",
+  "PCVI_sha256": "3a2affb0d1b932ef853cd2b3afec83683f3d9765ef7ab3a9184f7b7b31bd054a",
+  "PCVI_unchanged_from_M1": true,
+  "M5_analytics_version": "pive-analytics-1.0",
+  "M5_analytics_sha256": "5cf44cc859a217184c073b10005cb03f69db1a4aad7ed97984112107e29bb778",
+  "M5_analytics_unchanged": true,
+  "active_requirements": 36,
+  "active_stories": 33,
+  "trace_and_document_link_validation": "PASS",
+  "local_upgrade": {
+    "existing_record_counts_unchanged": true,
+    "existing_table_count": 32,
+    "new_domain_tables": {
+      "payment_connections": 0,
+      "payment_events": 0,
+      "payment_reconciliations": 0,
+      "payment_bindings": 0
+    },
+    "owner_account_preserved": true,
+    "main_qa_seed_or_cleanup": false,
+    "health": {
+      "status": "ok",
+      "milestone": "M6",
+      "rule_version": "pive-1.1-m1.1"
+    },
+    "ui_http_status": 200,
+    "unauthenticated_payment_routes": 401,
+    "disabled_callback": 503,
+    "main_migration": "0005_payment_validation",
+    "payment_configuration": {
+      "callback_enabled": false,
+      "outbound_provider_api_enabled": false,
+      "live_payment_creation": false
+    },
+    "remote_deployment": false
+  },
+  "QA_containers": "stopped; separate retained fictional QA volume",
+  "actual_provider_sandbox_tests": 0,
+  "external_payment_api_calls": 0,
+  "provider_adapter_tests": "mocked fixed-origin GET-only transport",
+  "real_M4_acceptance": false,
+  "real_M5_acceptance": false,
+  "real_experiments_launched": 0,
+  "live_payment_creation": false,
+  "paid_api_spend_inr": 0,
+  "external_credentials_accessed": false,
+  "existing_n8n_modified": false,
+  "remote_deployment": false,
+  "M7_started": false
+}

@@ -1,0 +1,320 @@
+﻿test_id,requirement,criterion,kind,input,expected,basis,preconditions_or_note
+TC-0001,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":0}",0,BASELINE,verified deduplicated monthly relevant searches
+TC-0002,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":1}",1,BASELINE,verified deduplicated monthly relevant searches
+TC-0003,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":2}",1,BASELINE,verified deduplicated monthly relevant searches
+TC-0004,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":99}",1,BASELINE,verified deduplicated monthly relevant searches
+TC-0005,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":100}",2,BASELINE,verified deduplicated monthly relevant searches
+TC-0006,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":101}",2,BASELINE,verified deduplicated monthly relevant searches
+TC-0007,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":499}",2,BASELINE,verified deduplicated monthly relevant searches
+TC-0008,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":500}",3,BASELINE,verified deduplicated monthly relevant searches
+TC-0009,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":501}",3,BASELINE,verified deduplicated monthly relevant searches
+TC-0010,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":1999}",3,BASELINE,verified deduplicated monthly relevant searches
+TC-0011,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":2000}",4,BASELINE,verified deduplicated monthly relevant searches
+TC-0012,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":2001}",4,BASELINE,verified deduplicated monthly relevant searches
+TC-0013,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":9999}",4,BASELINE,verified deduplicated monthly relevant searches
+TC-0014,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":10000}",5,BASELINE,verified deduplicated monthly relevant searches
+TC-0015,REQ-014,demand,count_boundary,"{""type"":""consumer"",""value"":10001}",5,BASELINE,verified deduplicated monthly relevant searches
+TC-0016,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":0}",0,BASELINE,verified reachable accounts
+TC-0017,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":1}",1,BASELINE,verified reachable accounts
+TC-0018,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":2}",1,BASELINE,verified reachable accounts
+TC-0019,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":9}",1,BASELINE,verified reachable accounts
+TC-0020,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":10}",2,BASELINE,verified reachable accounts
+TC-0021,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":11}",2,BASELINE,verified reachable accounts
+TC-0022,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":29}",2,BASELINE,verified reachable accounts
+TC-0023,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":30}",3,BASELINE,verified reachable accounts
+TC-0024,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":31}",3,BASELINE,verified reachable accounts
+TC-0025,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":99}",3,BASELINE,verified reachable accounts
+TC-0026,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":100}",4,BASELINE,verified reachable accounts
+TC-0027,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":101}",4,BASELINE,verified reachable accounts
+TC-0028,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":299}",4,BASELINE,verified reachable accounts
+TC-0029,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":300}",5,BASELINE,verified reachable accounts
+TC-0030,REQ-014,demand,count_boundary,"{""type"":""b2b"",""value"":301}",5,BASELINE,verified reachable accounts
+TC-0031,REQ-014,pain,ratio_boundary,"{""ratio"":""0"",""qualified_sample"":10000}",0,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0032,REQ-014,pain,ratio_boundary,"{""ratio"":""0.0001"",""qualified_sample"":10000}",1,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0033,REQ-014,pain,ratio_boundary,"{""ratio"":""0.1999"",""qualified_sample"":10000}",1,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0034,REQ-014,pain,ratio_boundary,"{""ratio"":""0.2"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0035,REQ-014,pain,ratio_boundary,"{""ratio"":""0.2001"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0036,REQ-014,pain,ratio_boundary,"{""ratio"":""0.3999"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0037,REQ-014,pain,ratio_boundary,"{""ratio"":""0.4"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0038,REQ-014,pain,ratio_boundary,"{""ratio"":""0.4001"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0039,REQ-014,pain,ratio_boundary,"{""ratio"":""0.5999"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0040,REQ-014,pain,ratio_boundary,"{""ratio"":""0.6"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0041,REQ-014,pain,ratio_boundary,"{""ratio"":""0.6001"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0042,REQ-014,pain,ratio_boundary,"{""ratio"":""0.7999"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0043,REQ-014,pain,ratio_boundary,"{""ratio"":""0.8"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0044,REQ-014,pain,ratio_boundary,"{""ratio"":""0.8001"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0045,REQ-014,pain,ratio_boundary,"{""ratio"":""1"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0046,REQ-014,urgency,ratio_boundary,"{""ratio"":""0"",""qualified_sample"":10000}",0,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0047,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.0001"",""qualified_sample"":10000}",1,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0048,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.1999"",""qualified_sample"":10000}",1,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0049,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.2"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0050,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.2001"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0051,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.3999"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0052,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.4"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0053,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.4001"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0054,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.5999"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0055,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.6"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0056,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.6001"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0057,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.7999"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0058,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.8"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0059,REQ-014,urgency,ratio_boundary,"{""ratio"":""0.8001"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0060,REQ-014,urgency,ratio_boundary,"{""ratio"":""1"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0061,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0"",""qualified_sample"":10000}",0,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0062,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.0001"",""qualified_sample"":10000}",1,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0063,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.1999"",""qualified_sample"":10000}",1,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0064,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.2"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0065,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.2001"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0066,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.3999"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0067,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.4"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0068,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.4001"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0069,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.5999"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0070,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.6"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0071,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.6001"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0072,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.7999"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0073,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.8"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0074,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""0.8001"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0075,REQ-014,existing_spend,ratio_boundary,"{""ratio"":""1"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0076,REQ-014,market_size,ratio_boundary,"{""ratio"":""0"",""annual_break_even_customers"":10}",0,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0077,REQ-014,market_size,ratio_boundary,"{""ratio"":""0.9999"",""annual_break_even_customers"":10}",0,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0078,REQ-014,market_size,ratio_boundary,"{""ratio"":""1"",""annual_break_even_customers"":10}",1,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0079,REQ-014,market_size,ratio_boundary,"{""ratio"":""1.0001"",""annual_break_even_customers"":10}",1,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0080,REQ-014,market_size,ratio_boundary,"{""ratio"":""1.9999"",""annual_break_even_customers"":10}",1,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0081,REQ-014,market_size,ratio_boundary,"{""ratio"":""2"",""annual_break_even_customers"":10}",2,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0082,REQ-014,market_size,ratio_boundary,"{""ratio"":""2.0001"",""annual_break_even_customers"":10}",2,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0083,REQ-014,market_size,ratio_boundary,"{""ratio"":""4.9999"",""annual_break_even_customers"":10}",2,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0084,REQ-014,market_size,ratio_boundary,"{""ratio"":""5"",""annual_break_even_customers"":10}",3,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0085,REQ-014,market_size,ratio_boundary,"{""ratio"":""5.0001"",""annual_break_even_customers"":10}",3,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0086,REQ-014,market_size,ratio_boundary,"{""ratio"":""9.9999"",""annual_break_even_customers"":10}",3,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0087,REQ-014,market_size,ratio_boundary,"{""ratio"":""10"",""annual_break_even_customers"":10}",4,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0088,REQ-014,market_size,ratio_boundary,"{""ratio"":""10.0001"",""annual_break_even_customers"":10}",4,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0089,REQ-014,market_size,ratio_boundary,"{""ratio"":""19.9999"",""annual_break_even_customers"":10}",4,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0090,REQ-014,market_size,ratio_boundary,"{""ratio"":""20"",""annual_break_even_customers"":10}",5,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0091,REQ-014,market_size,ratio_boundary,"{""ratio"":""20.0001"",""annual_break_even_customers"":10}",5,BASELINE,credible reach and annual cost model; break-even denominator >0
+TC-0092,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0"",""qualified_sample"":10000}",0,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0093,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.0001"",""qualified_sample"":10000}",1,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0094,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.1999"",""qualified_sample"":10000}",1,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0095,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.2"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0096,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.2001"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0097,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.3999"",""qualified_sample"":10000}",2,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0098,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.4"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0099,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.4001"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0100,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.5999"",""qualified_sample"":10000}",3,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0101,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.6"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0102,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.6001"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0103,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.7999"",""qualified_sample"":10000}",4,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0104,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.8"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0105,REQ-014,differentiation,ratio_boundary,"{""ratio"":""0.8001"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0106,REQ-014,differentiation,ratio_boundary,"{""ratio"":""1"",""qualified_sample"":10000}",5,PROPOSED,Q-01 continuous intervals; ratio computed exactly from numerator and denominator
+TC-0107,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""0"",""qualified_sample"":20}",5,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0108,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""0.4999"",""qualified_sample"":20}",5,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0109,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""0.5"",""qualified_sample"":20}",5,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0110,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""0.5001"",""qualified_sample"":20}",4,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0111,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""0.7999"",""qualified_sample"":20}",4,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0112,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""0.8"",""qualified_sample"":20}",4,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0113,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""0.8001"",""qualified_sample"":20}",3,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0114,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""0.9999"",""qualified_sample"":20}",3,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0115,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""1"",""qualified_sample"":20}",3,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0116,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""1.0001"",""qualified_sample"":20}",2,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0117,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""1.4999"",""qualified_sample"":20}",2,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0118,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""1.5"",""qualified_sample"":20}",2,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0119,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""1.5001"",""qualified_sample"":20}",1,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0120,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""1.9999"",""qualified_sample"":20}",1,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0121,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""2"",""qualified_sample"":20}",1,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0122,REQ-014,reachability,ratio_boundary,"{""qualified_cost_ratio"":""2.0001"",""qualified_sample"":20}",0,BASELINE,qualified visits OR leads >=20; planned allowable cost >0
+TC-0123,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":0}",0,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0124,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":1}",1,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0125,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":2}",2,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0126,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":3}",2,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0127,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":4}",2,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0128,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":5}",3,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0129,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":6}",3,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0130,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":9}",3,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0131,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":10}",4,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0132,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":11}",4,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0133,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":19}",4,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0134,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":20}",5,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0135,REQ-014,willingness,count_boundary,"{""type"":""consumer"",""value"":21}",5,BASELINE,valid adequately exposed test; reconciled independent net paid buyers
+TC-0136,REQ-014,willingness,count_boundary,"{""type"":""b2b"",""value"":0}",0,BASELINE,valid adequately exposed test; reconciled independent paid accounts
+TC-0137,REQ-014,willingness,count_boundary,"{""type"":""b2b"",""value"":1}",1,BASELINE,valid adequately exposed test; reconciled independent paid accounts
+TC-0138,REQ-014,willingness,count_boundary,"{""type"":""b2b"",""value"":2}",2,BASELINE,valid adequately exposed test; reconciled independent paid accounts
+TC-0139,REQ-014,willingness,count_boundary,"{""type"":""b2b"",""value"":3}",3,BASELINE,valid adequately exposed test; reconciled independent paid accounts
+TC-0140,REQ-014,willingness,count_boundary,"{""type"":""b2b"",""value"":4}",4,BASELINE,valid adequately exposed test; reconciled independent paid accounts
+TC-0141,REQ-014,willingness,count_boundary,"{""type"":""b2b"",""value"":5}",5,BASELINE,valid adequately exposed test; reconciled independent paid accounts
+TC-0142,REQ-014,willingness,count_boundary,"{""type"":""b2b"",""value"":6}",5,BASELINE,valid adequately exposed test; reconciled independent paid accounts
+TC-0143,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""-0.5"",""net_revenue"":1000,""consumer_purchases"":5}",0,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0144,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""-0.0001"",""net_revenue"":1000,""consumer_purchases"":5}",0,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0145,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0"",""net_revenue"":1000,""consumer_purchases"":5}",0,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0146,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.0001"",""net_revenue"":1000,""consumer_purchases"":5}",1,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0147,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.0499"",""net_revenue"":1000,""consumer_purchases"":5}",1,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0148,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.05"",""net_revenue"":1000,""consumer_purchases"":5}",1,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0149,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.0501"",""net_revenue"":1000,""consumer_purchases"":5}",2,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0150,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.0999"",""net_revenue"":1000,""consumer_purchases"":5}",2,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0151,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.1"",""net_revenue"":1000,""consumer_purchases"":5}",2,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0152,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.1001"",""net_revenue"":1000,""consumer_purchases"":5}",3,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0153,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.1999"",""net_revenue"":1000,""consumer_purchases"":5}",3,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0154,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.2"",""net_revenue"":1000,""consumer_purchases"":5}",3,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0155,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.2001"",""net_revenue"":1000,""consumer_purchases"":5}",4,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0156,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.3499"",""net_revenue"":1000,""consumer_purchases"":5}",4,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0157,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.35"",""net_revenue"":1000,""consumer_purchases"":5}",4,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0158,REQ-014,economics,ratio_boundary,"{""contribution_ratio"":""0.3501"",""net_revenue"":1000,""consumer_purchases"":5}",5,BASELINE,consumer purchases >=5 or B2B customers >=2; net revenue >0
+TC-0159,REQ-014,repeatability,cohort_case,"{""valid_tested"":0,""successful_independent"":0}",null,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0160,REQ-014,repeatability,cohort_case,"{""valid_tested"":1,""successful_independent"":0}",null,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0161,REQ-014,repeatability,cohort_case,"{""valid_tested"":1,""successful_independent"":1}",1,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0162,REQ-014,repeatability,cohort_case,"{""valid_tested"":2,""successful_independent"":0}",0,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0163,REQ-014,repeatability,cohort_case,"{""valid_tested"":2,""successful_independent"":1}",2,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0164,REQ-014,repeatability,cohort_case,"{""valid_tested"":2,""successful_independent"":2}",3,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0165,REQ-014,repeatability,cohort_case,"{""valid_tested"":3,""successful_independent"":0}",0,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0166,REQ-014,repeatability,cohort_case,"{""valid_tested"":3,""successful_independent"":1}",2,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0167,REQ-014,repeatability,cohort_case,"{""valid_tested"":3,""successful_independent"":2}",3,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0168,REQ-014,repeatability,cohort_case,"{""valid_tested"":3,""successful_independent"":3}",4,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0169,REQ-014,repeatability,cohort_case,"{""valid_tested"":4,""successful_independent"":4}",5,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0170,REQ-014,repeatability,cohort_case,"{""valid_tested"":5,""successful_independent"":5}",5,PROPOSED,Q-04; no repeated buyers across cohorts
+TC-0171,REQ-014,demand,unknown,"{""reason"":""no_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0172,REQ-014,demand,unknown,"{""reason"":""unresolved_credible_conflict""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0173,REQ-014,demand,unknown,"{""reason"":""wrong_offer""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0174,REQ-014,demand,unknown,"{""reason"":""expired_required_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0175,REQ-014,demand,unknown,"{""reason"":""missing_required_metric""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0176,REQ-014,demand,invalid,"{""value"":""NaN""}",422 NO_SCORE_CREATED,BASELINE,Nonfinite numeric input invalid
+TC-0177,REQ-014,pain,unknown,"{""reason"":""no_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0178,REQ-014,pain,unknown,"{""reason"":""unresolved_credible_conflict""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0179,REQ-014,pain,unknown,"{""reason"":""wrong_offer""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0180,REQ-014,pain,unknown,"{""reason"":""expired_required_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0181,REQ-014,pain,unknown,"{""reason"":""missing_required_metric""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0182,REQ-014,pain,invalid,"{""value"":""NaN""}",422 NO_SCORE_CREATED,BASELINE,Nonfinite numeric input invalid
+TC-0183,REQ-014,urgency,unknown,"{""reason"":""no_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0184,REQ-014,urgency,unknown,"{""reason"":""unresolved_credible_conflict""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0185,REQ-014,urgency,unknown,"{""reason"":""wrong_offer""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0186,REQ-014,urgency,unknown,"{""reason"":""expired_required_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0187,REQ-014,urgency,unknown,"{""reason"":""missing_required_metric""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0188,REQ-014,urgency,invalid,"{""value"":""NaN""}",422 NO_SCORE_CREATED,BASELINE,Nonfinite numeric input invalid
+TC-0189,REQ-014,existing_spend,unknown,"{""reason"":""no_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0190,REQ-014,existing_spend,unknown,"{""reason"":""unresolved_credible_conflict""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0191,REQ-014,existing_spend,unknown,"{""reason"":""wrong_offer""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0192,REQ-014,existing_spend,unknown,"{""reason"":""expired_required_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0193,REQ-014,existing_spend,unknown,"{""reason"":""missing_required_metric""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0194,REQ-014,existing_spend,invalid,"{""value"":""NaN""}",422 NO_SCORE_CREATED,BASELINE,Nonfinite numeric input invalid
+TC-0195,REQ-014,market_size,unknown,"{""reason"":""no_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0196,REQ-014,market_size,unknown,"{""reason"":""unresolved_credible_conflict""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0197,REQ-014,market_size,unknown,"{""reason"":""wrong_offer""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0198,REQ-014,market_size,unknown,"{""reason"":""expired_required_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0199,REQ-014,market_size,unknown,"{""reason"":""missing_required_metric""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0200,REQ-014,market_size,invalid,"{""value"":""NaN""}",422 NO_SCORE_CREATED,BASELINE,Nonfinite numeric input invalid
+TC-0201,REQ-014,differentiation,unknown,"{""reason"":""no_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0202,REQ-014,differentiation,unknown,"{""reason"":""unresolved_credible_conflict""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0203,REQ-014,differentiation,unknown,"{""reason"":""wrong_offer""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0204,REQ-014,differentiation,unknown,"{""reason"":""expired_required_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0205,REQ-014,differentiation,unknown,"{""reason"":""missing_required_metric""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0206,REQ-014,differentiation,invalid,"{""value"":""NaN""}",422 NO_SCORE_CREATED,BASELINE,Nonfinite numeric input invalid
+TC-0207,REQ-014,reachability,unknown,"{""reason"":""no_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0208,REQ-014,reachability,unknown,"{""reason"":""unresolved_credible_conflict""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0209,REQ-014,reachability,unknown,"{""reason"":""wrong_offer""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0210,REQ-014,reachability,unknown,"{""reason"":""expired_required_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0211,REQ-014,reachability,unknown,"{""reason"":""missing_required_metric""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0212,REQ-014,reachability,invalid,"{""value"":""NaN""}",422 NO_SCORE_CREATED,BASELINE,Nonfinite numeric input invalid
+TC-0213,REQ-014,willingness,unknown,"{""reason"":""no_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0214,REQ-014,willingness,unknown,"{""reason"":""unresolved_credible_conflict""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0215,REQ-014,willingness,unknown,"{""reason"":""wrong_offer""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0216,REQ-014,willingness,unknown,"{""reason"":""expired_required_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0217,REQ-014,willingness,unknown,"{""reason"":""missing_required_metric""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0218,REQ-014,willingness,invalid,"{""value"":""NaN""}",422 NO_SCORE_CREATED,BASELINE,Nonfinite numeric input invalid
+TC-0219,REQ-014,economics,unknown,"{""reason"":""no_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0220,REQ-014,economics,unknown,"{""reason"":""unresolved_credible_conflict""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0221,REQ-014,economics,unknown,"{""reason"":""wrong_offer""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0222,REQ-014,economics,unknown,"{""reason"":""expired_required_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0223,REQ-014,economics,unknown,"{""reason"":""missing_required_metric""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0224,REQ-014,economics,invalid,"{""value"":""NaN""}",422 NO_SCORE_CREATED,BASELINE,Nonfinite numeric input invalid
+TC-0225,REQ-014,repeatability,unknown,"{""reason"":""no_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0226,REQ-014,repeatability,unknown,"{""reason"":""unresolved_credible_conflict""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0227,REQ-014,repeatability,unknown,"{""reason"":""wrong_offer""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0228,REQ-014,repeatability,unknown,"{""reason"":""expired_required_evidence""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0229,REQ-014,repeatability,unknown,"{""reason"":""missing_required_metric""}",null,BASELINE,Explicit reason; earned/coverage/ECI contribution zero; no inference of failure
+TC-0230,REQ-014,repeatability,invalid,"{""value"":""NaN""}",422 NO_SCORE_CREATED,BASELINE,Nonfinite numeric input invalid
+TC-0231,REQ-014,pain,sample_minimum,"{""sample"":9,""positive"":9}",null,BASELINE,All eligibility conditions satisfied unless specified
+TC-0232,REQ-014,pain,sample_minimum,"{""sample"":10,""positive"":10}",5,BASELINE,All eligibility conditions satisfied unless specified
+TC-0233,REQ-014,pain,invalid,"{""sample"":10,""positive"":11}",422 NO_SCORE_CREATED,BASELINE,All eligibility conditions satisfied unless specified
+TC-0234,REQ-014,urgency,sample_minimum,"{""sample"":9,""positive"":9}",null,BASELINE,All eligibility conditions satisfied unless specified
+TC-0235,REQ-014,urgency,sample_minimum,"{""sample"":10,""positive"":10}",5,BASELINE,All eligibility conditions satisfied unless specified
+TC-0236,REQ-014,urgency,invalid,"{""sample"":10,""positive"":11}",422 NO_SCORE_CREATED,BASELINE,All eligibility conditions satisfied unless specified
+TC-0237,REQ-014,existing_spend,sample_minimum,"{""sample"":9,""positive"":9}",null,BASELINE,All eligibility conditions satisfied unless specified
+TC-0238,REQ-014,existing_spend,sample_minimum,"{""sample"":10,""positive"":10}",5,BASELINE,All eligibility conditions satisfied unless specified
+TC-0239,REQ-014,existing_spend,invalid,"{""sample"":10,""positive"":11}",422 NO_SCORE_CREATED,BASELINE,All eligibility conditions satisfied unless specified
+TC-0240,REQ-014,differentiation,sample_minimum,"{""sample"":9,""positive"":9}",null,BASELINE,All eligibility conditions satisfied unless specified
+TC-0241,REQ-014,differentiation,sample_minimum,"{""sample"":10,""positive"":10}",5,BASELINE,All eligibility conditions satisfied unless specified
+TC-0242,REQ-014,differentiation,invalid,"{""sample"":10,""positive"":11}",422 NO_SCORE_CREATED,BASELINE,All eligibility conditions satisfied unless specified
+TC-0243,REQ-014,reachability,sample_minimum,"{""sample"":19,""cost_ratio"":""0.5""}",null,BASELINE,All eligibility conditions satisfied unless specified
+TC-0244,REQ-014,reachability,sample_minimum,"{""sample"":20,""cost_ratio"":""0.5""}",5,BASELINE,All eligibility conditions satisfied unless specified
+TC-0245,REQ-014,economics,sample_minimum,"{""type"":""consumer"",""purchases_or_customers"":4,""contribution_ratio"":""0.4""}",null,BASELINE,All eligibility conditions satisfied unless specified
+TC-0246,REQ-014,economics,sample_minimum,"{""type"":""consumer"",""purchases_or_customers"":5,""contribution_ratio"":""0.4""}",5,BASELINE,All eligibility conditions satisfied unless specified
+TC-0247,REQ-014,economics,sample_minimum,"{""type"":""b2b"",""purchases_or_customers"":1,""contribution_ratio"":""0.4""}",null,BASELINE,All eligibility conditions satisfied unless specified
+TC-0248,REQ-014,economics,sample_minimum,"{""type"":""b2b"",""purchases_or_customers"":2,""contribution_ratio"":""0.4""}",5,BASELINE,All eligibility conditions satisfied unless specified
+TC-0249,REQ-014,market_size,denominator,"{""denominator"":0}",null/N_A,PROPOSED,No division by zero; economics eligibility revenue>0 per Q-10
+TC-0250,REQ-014,reachability,denominator,"{""denominator"":0}",null/N_A,PROPOSED,No division by zero; economics eligibility revenue>0 per Q-10
+TC-0251,REQ-014,economics,denominator,"{""denominator"":0}",null/N_A,PROPOSED,No division by zero; economics eligibility revenue>0 per Q-10
+TC-0252,REQ-014,demand,invalid,"{""count"":-1}",422 NO_SCORE_CREATED,BASELINE,All eligibility conditions satisfied unless specified
+TC-0253,REQ-014,demand,invalid,"{""count"":""1.5""}",422 NO_SCORE_CREATED,BASELINE,All eligibility conditions satisfied unless specified
+TC-0254,REQ-014,demand,unsupported_proxy,"{""source"":""Trends"",""relative_index"":100}",null,BASELINE,All eligibility conditions satisfied unless specified
+TC-0255,REQ-014,willingness,underexposed,"{""type"":""consumer"",""buyers"":0,""adequate_exposure"":false}",null,BASELINE,All eligibility conditions satisfied unless specified
+TC-0256,REQ-014,willingness,valid_failure,"{""type"":""consumer"",""buyers"":0,""adequate_exposure"":true}",0,BASELINE,All eligibility conditions satisfied unless specified
+TC-0257,REQ-014,willingness,underexposed,"{""type"":""b2b"",""buyers"":0,""adequate_exposure"":false}",null,BASELINE,All eligibility conditions satisfied unless specified
+TC-0258,REQ-014,willingness,valid_failure,"{""type"":""b2b"",""buyers"":0,""adequate_exposure"":true}",0,BASELINE,All eligibility conditions satisfied unless specified
+TC-0259,REQ-014,willingness,dedup,"{""valid_consumer_orders"":12,""distinct_net_buyers"":4}",2,PROPOSED,"Q-05 count independent buyers, not orders"
+TC-0260,REQ-014,willingness,full_refund,"{""valid_orders"":1,""remaining_net_paid_buyers"":0}",0,PROPOSED,All eligibility conditions satisfied unless specified
+TC-0261,REQ-014,willingness,partial_refund,"{""valid_orders"":1,""remaining_net_paid_buyers"":1}",1,PROPOSED,All eligibility conditions satisfied unless specified
+TC-0262,REQ-014,repeatability,buyer_independence,"{""claimed_successful_cohorts"":2,""same_buyers"":true}",NOT_TWO_INDEPENDENT_SUCCESSES,BASELINE,All eligibility conditions satisfied unless specified
+TC-0263,REQ-014,repeatability,invalid,"{""valid_tested"":1,""successful_independent"":2}",422 NO_SCORE_CREATED,BASELINE,All eligibility conditions satisfied unless specified
+TC-0264,REQ-014,urgency,day_boundary,"{""qualified_sample"":10,""need_days"":[90,90,90,90,90,90,90,90,90,90]}",5,BASELINE,Within 90 days includes day90
+TC-0265,REQ-014,demand,source_overlap,"{""two_models_same_original_source_count"":100,""overlapping_keyword_groups"":true}",single verified deduplicated metric only; no automatic addition,PROPOSED,Q-18 reviewer-approved overlap policy
+TC-0266,REQ-015,quality,recency,"{""window_days"":90,""age_days"":0}",1,PROPOSED,Q-02 observed_at age; exact boundary
+TC-0267,REQ-015,quality,recency,"{""window_days"":90,""age_days"":67.5}",1,PROPOSED,Q-02 observed_at age; exact boundary
+TC-0268,REQ-015,quality,recency,"{""window_days"":90,""age_days"":67.5001}",0.5,PROPOSED,Q-02 observed_at age; exact boundary
+TC-0269,REQ-015,quality,recency,"{""window_days"":90,""age_days"":90}",0.5,PROPOSED,Q-02 observed_at age; exact boundary
+TC-0270,REQ-015,quality,recency,"{""window_days"":90,""age_days"":90.0001}",INELIGIBLE_NULL,PROPOSED,Q-02 observed_at age; exact boundary
+TC-0271,REQ-015,quality,recency,"{""window_days"":180,""age_days"":0}",1,PROPOSED,Q-02 observed_at age; exact boundary
+TC-0272,REQ-015,quality,recency,"{""window_days"":180,""age_days"":135.0}",1,PROPOSED,Q-02 observed_at age; exact boundary
+TC-0273,REQ-015,quality,recency,"{""window_days"":180,""age_days"":135.0001}",0.5,PROPOSED,Q-02 observed_at age; exact boundary
+TC-0274,REQ-015,quality,recency,"{""window_days"":180,""age_days"":180}",0.5,PROPOSED,Q-02 observed_at age; exact boundary
+TC-0275,REQ-015,quality,recency,"{""window_days"":180,""age_days"":180.0001}",INELIGIBLE_NULL,PROPOSED,Q-02 observed_at age; exact boundary
+TC-0276,REQ-015,quality,future_date,"{""age_days"":-1}",422 NO_SCORE_CREATED,BASELINE,All eligibility conditions satisfied unless specified
+TC-0277,REQ-015,quality,grading,"{""P"":1,""R"":1,""T"":0.5,""A"":0.5}",q=0.75,BASELINE,All eligibility conditions satisfied unless specified
+TC-0278,REQ-015,quality,invalid_grade,"{""P"":0.7}",422 NO_SCORE_CREATED,BASELINE,All eligibility conditions satisfied unless specified
+TC-0279,REQ-015,quality,insufficient_sample,"{""P"":1,""R"":1,""T"":1,""A"":0.5,""below_minimum"":true}",level=null; ECI contribution=0,BASELINE,All eligibility conditions satisfied unless specified
+TC-0280,REQ-015,quality,transaction_reconciliation,"{""reconciled_through_cutoff"":false}",commercial criteria null,PROPOSED,All eligibility conditions satisfied unless specified
+TC-0281,REQ-009,aggregate,worked_example,"{""levels"":[4,4,3,3,4,3,3,4,4,3],""uniform_q"":0.75}",PCVI=72;ECI=75;coverage=100;upper=72;PIVOT,BASELINE,No NO-GO failure facts; all other eligibility facts known
+TC-0282,REQ-009,aggregate,all_missing,{},PCVI=0;ECI=0;coverage=0;upper=100;PARK,BASELINE,All eligibility conditions satisfied unless specified
+TC-0283,REQ-009,aggregate,all_level_zero,"{""all_levels"":0,""all_q"":1}",PCVI=0;ECI=100;coverage=100;upper=0,BASELINE,Aggregate formula unit vector; not asserted realizable combined commercial cohort
+TC-0284,REQ-009,aggregate,partial,"{""demand_level"":4,""demand_q"":1,""others"":null}",PCVI=8;ECI=10;coverage=10;upper=98;PARK,BASELINE,All eligibility conditions satisfied unless specified
+TC-0285,REQ-016,decision,pilot_exact,"{""pcvi"":75,""eci"":70,""coverage"":90,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false}",GO_PILOT,PROPOSED,"Aggregate gate unit vector, Q-03/Q-11; independent from score sum feasibility"
+TC-0286,REQ-016,decision,pilot_conjunction,"{""pcvi"":74.9999,""eci"":70,""coverage"":90,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false}",PIVOT,PROPOSED,"Known values, no missing critical; pending approval blocker separate"
+TC-0287,REQ-016,decision,pilot_conjunction,"{""pcvi"":75,""eci"":69.9999,""coverage"":90,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false}",PIVOT,PROPOSED,"Known values, no missing critical; pending approval blocker separate"
+TC-0288,REQ-016,decision,pilot_conjunction,"{""pcvi"":75,""eci"":70,""coverage"":89.9999,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false}",PIVOT,PROPOSED,"Known values, no missing critical; pending approval blocker separate"
+TC-0289,REQ-016,decision,pilot_conjunction,"{""pcvi"":75,""eci"":70,""coverage"":90,""willingness"":3,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false}",PIVOT,PROPOSED,"Known values, no missing critical; pending approval blocker separate"
+TC-0290,REQ-016,decision,pilot_conjunction,"{""pcvi"":75,""eci"":70,""coverage"":90,""willingness"":4,""economics"":2,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false}",PIVOT,PROPOSED,"Known values, no missing critical; pending approval blocker separate"
+TC-0291,REQ-016,decision,pilot_conjunction,"{""pcvi"":75,""eci"":70,""coverage"":90,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":false,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false}",PIVOT,PROPOSED,"Known values, no missing critical; pending approval blocker separate"
+TC-0292,REQ-016,decision,pilot_conjunction,"{""pcvi"":75,""eci"":70,""coverage"":90,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":false,""critical_missing"":false,""two_failed_tests"":false}",PIVOT,PROPOSED,"Known values, no missing critical; pending approval blocker separate"
+TC-0293,REQ-016,decision,paid_cohort_gate,"{""pcvi"":75,""eci"":70,""coverage"":90,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":false,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false}",PIVOT,PROPOSED,Known no successful paid cohort; no missing payment record; no two failures
+TC-0294,REQ-016,decision,reconciliation_missing,"{""pcvi"":75,""eci"":70,""coverage"":90,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":false,""owner_approved"":true,""critical_missing"":true,""two_failed_tests"":false}",PARK,PROPOSED,All eligibility conditions satisfied unless specified
+TC-0295,REQ-016,decision,zero_sales_no_go,"{""pcvi"":30,""eci"":85,""coverage"":85,""economics"":null,""willingness"":0,""repeatability"":0,""valid_failed_tests"":2,""critical_missing"":false,""no_feasible_change"":true,""owner_approved"":true}",NO_GO,PROPOSED,Known reconciled zero sales; only economics unscored15; readiness not required to recognize failure
+TC-0296,REQ-016,decision,park_boundary,"{""pcvi"":75,""eci"":70,""coverage"":79.9999,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false}",PARK,PROPOSED,All eligibility conditions satisfied unless specified
+TC-0297,REQ-016,decision,park_boundary,"{""pcvi"":75,""eci"":70,""coverage"":80,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false}",PIVOT,PROPOSED,All eligibility conditions satisfied unless specified
+TC-0298,REQ-016,decision,missing_critical,"{""pcvi"":100,""eci"":100,""coverage"":100,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":true,""two_failed_tests"":false}",PARK,PROPOSED,All eligibility conditions satisfied unless specified
+TC-0299,REQ-016,decision,scale_exact,"{""pcvi"":85,""eci"":80,""coverage"":100,""willingness"":4,""economics"":3,""repeatability"":3,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false,""realized_positive_contribution"":true}",GO_SCALE,PROPOSED,Also qualifies pilot; evaluate scale first
+TC-0300,REQ-016,decision,scale_conjunction,"{""pcvi"":84.9999,""eci"":80,""coverage"":100,""willingness"":4,""economics"":3,""repeatability"":3,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false,""realized_positive_contribution"":true}",GO_PILOT,PROPOSED,"Candidate scale predicates isolated, pilot remains eligible"
+TC-0301,REQ-016,decision,scale_conjunction,"{""pcvi"":85,""eci"":79.9999,""coverage"":100,""willingness"":4,""economics"":3,""repeatability"":3,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false,""realized_positive_contribution"":true}",GO_PILOT,PROPOSED,"Candidate scale predicates isolated, pilot remains eligible"
+TC-0302,REQ-016,decision,scale_conjunction,"{""pcvi"":85,""eci"":80,""coverage"":99.9999,""willingness"":4,""economics"":3,""repeatability"":3,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false,""realized_positive_contribution"":true}",GO_PILOT,PROPOSED,"Candidate scale predicates isolated, pilot remains eligible"
+TC-0303,REQ-016,decision,scale_conjunction,"{""pcvi"":85,""eci"":80,""coverage"":100,""willingness"":4,""economics"":3,""repeatability"":2,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false,""realized_positive_contribution"":true}",GO_PILOT,PROPOSED,"Candidate scale predicates isolated, pilot remains eligible"
+TC-0304,REQ-016,decision,scale_conjunction,"{""pcvi"":85,""eci"":80,""coverage"":100,""willingness"":4,""economics"":3,""repeatability"":3,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false,""realized_positive_contribution"":false}",GO_PILOT,PROPOSED,"Candidate scale predicates isolated, pilot remains eligible"
+TC-0305,REQ-016,decision,no_go,"{""pcvi"":75,""eci"":70,""coverage"":90,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":true,""no_feasible_change"":true}",NO_GO,PROPOSED,Gate precedence unit test; failed-test evidence and owner approval present
+TC-0306,REQ-016,decision,one_failed_test,"{""pcvi"":75,""eci"":70,""coverage"":90,""willingness"":2,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":false,""two_failed_tests"":false,""valid_failed_tests"":1}",PIVOT,PROPOSED,All eligibility conditions satisfied unless specified
+TC-0307,REQ-016,decision,no_go_missing_priority,"{""pcvi"":75,""eci"":70,""coverage"":90,""willingness"":4,""economics"":3,""repeatability"":1,""valid_paid_cohort"":true,""readiness"":true,""reconciled"":true,""owner_approved"":true,""critical_missing"":true,""two_failed_tests"":true,""no_feasible_change"":true}",PARK,PROPOSED,All eligibility conditions satisfied unless specified
+TC-0308,REQ-012,decision,exception,"{""computed"":""PARK"",""owner_exception"":""B2B diagnostic""}",computed remains PARK; separate exception decision,BASELINE,All eligibility conditions satisfied unless specified
+TC-0309,REQ-030,financial,hand_fixture,"{""capture"":10000,""refund"":1000,""net_tax_in_receipts"":900,""fulfilment"":2000,""fees"":200,""acquisition"":1500,""other_variable"":400,""net_new_buyers"":5,""net_buyers"":5,""qualified_visitors"":200,""fixed_cost"":4000}",net_revenue=8100;contribution=4000;CAC=300;conversion=.025;ROAS=5.4;contribution_pct=40/81;break_even=5,BASELINE,Single INR currency; all acquisition is attributable ad spend; per-buyer contribution800; tax net of refund
+TC-0310,REQ-030,financial,undefined_denominator,"{""metric"":""CAC"",""denominator"":0}",N/A,BASELINE,All eligibility conditions satisfied unless specified
+TC-0311,REQ-030,financial,undefined_denominator,"{""metric"":""conversion"",""denominator"":0}",N/A,BASELINE,All eligibility conditions satisfied unless specified
+TC-0312,REQ-030,financial,undefined_denominator,"{""metric"":""ROAS"",""denominator"":0}",N/A,BASELINE,All eligibility conditions satisfied unless specified
+TC-0313,REQ-030,financial,undefined_denominator,"{""metric"":""break_even"",""denominator"":0}",N/A,BASELINE,All eligibility conditions satisfied unless specified
+TC-0314,REQ-030,financial,wilson,"{""x"":5,""n"":200,""confidence"":0.95}",lower approximately .0107; upper approximately .0572,PROPOSED,95% display default; tolerance .0001
+TC-0315,REQ-030,financial,missing_cost,"{""fulfilment"":null}",contribution N/A; economics null; GO blocked,BASELINE,All eligibility conditions satisfied unless specified
+TC-0316,REQ-030,financial,mixed_currency,"{""capture_currency"":""USD"",""cost_currency"":""INR"",""fx_ref"":null}",UNRECONCILED; no summed contribution,BASELINE,All eligibility conditions satisfied unless specified
+TC-0317,REQ-030,financial,unattributed,"{""payment_captured"":true,""cohort_mapping"":null}",unattributed revenue only; not assigned cohort conversion,BASELINE,All eligibility conditions satisfied unless specified
+TC-0318,REQ-009,snapshot,reproduce,"{""same_input_hash"":true,""same_rule"":true,""same_cutoff"":true}",same levels/quality/totals/recommendation,BASELINE,All eligibility conditions satisfied unless specified
+TC-0319,REQ-017,snapshot,late_refund,"{""refund_after_cutoff"":true}",new reconciliation and score; original unchanged,BASELINE,All eligibility conditions satisfied unless specified

@@ -1,0 +1,62 @@
+import {test,expect} from '@playwright/test';
+const email='qa-owner@example.test';const password='fictional-browser-test-password';
+async function signIn(page:any){await page.goto('/');await page.getByLabel('Email',{exact:true}).fill(email);await page.getByLabel('Password',{exact:true}).fill(password);await page.getByRole('button',{name:'Open workspace'}).click();await expect(page.getByRole('heading',{name:'Portfolio',exact:true})).toBeVisible()}
+test('M1 six-screen owner journey, source review, snapshot and gate protection',async({page})=>{
+ const ideaName='FICTIONAL browser journey '+Date.now();
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await signIn(page);
+ await expect(page.getByText('FICTIONAL — AI for solopreneurs',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'New idea',exact:false}).click();
+ await page.getByLabel('Name',{exact:true}).fill(ideaName);
+ await page.getByLabel('Original Text',{exact:true}).fill('Fictional browser test idea');
+ await page.getByLabel('Audience',{exact:true}).fill('Electrical Engineers');
+ await page.getByLabel('Problem',{exact:true}).fill('Fictional repetitive work');
+ await page.getByLabel('Outcome',{exact:true}).fill('Fictional time saving');
+ await page.getByLabel('Description',{exact:true}).fill('Fictional template pack');
+ await page.getByLabel('Delivery Model',{exact:true}).fill('Download');
+ await page.getByLabel('Channel',{exact:true}).fill('Manual outreach');
+ await page.getByRole('button',{name:'Create idea & offer'}).click();
+ await expect(page.getByRole('heading',{name:'Evidence',exact:true})).toBeVisible();
+ // CSV/JSON preview and commit is exercised through the real browser upload widget.
+ const offerId=await page.locator('select[aria-label="Offer version"]').inputValue();
+ const row={offer_id:offerId,criterion:'demand',source:'Fictional browser fixture',source_ref:'fixture:e2e:monthly-searches',observed_at:new Date(Date.now()-60000).toISOString(),retrieved_at:new Date().toISOString(),geography:'India',audience:'Electrical Engineers',metric:'Fictional relevant monthly searches',measurement:{value:2000,unit:'monthly_searches',verified:true,deduplicated:true},excerpt:'Fictional QA observation. Not real market demand.',limitations:'Fictional data for browser verification only.'};
+ await page.getByLabel('Evidence file').setInputFiles({name:'fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([row]))});
+ await page.getByRole('button',{name:'Preview import'}).click();
+ await expect(page.getByText('1 valid rows',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Commit reviewed preview'}).click();
+ await expect(page.getByRole('heading',{name:'Fictional relevant monthly searches',exact:true})).toBeVisible();
+ await page.getByLabel('Verification status',{exact:true}).fill('Fictional fixture hand-checked');
+ await page.getByLabel('Review reason',{exact:true}).fill('Approve fictional QA source');
+ await page.getByRole('button',{name:'Record review'}).click();
+ await expect(page.getByText('approve',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Scorecard',exact:false}).first().click();
+ await page.getByRole('button',{name:'Recalculate score'}).click();
+ await expect(page.getByText('New immutable score snapshot saved.',{exact:true})).toBeVisible();
+ await expect(page.getByRole('cell',{name:'4/5',exact:true})).toBeVisible();
+ await expect(page.getByRole('cell',{name:'Unknown',exact:true})).toHaveCount(9);
+ await page.getByRole('button',{name:'Decisions',exact:false}).first().click();
+ await page.getByRole('combobox',{name:'Owner decision',exact:true}).selectOption('GO_SCALE');
+ await page.getByLabel('Reason',{exact:true}).fill('Fictional attempt; missing evidence must block GO');
+ await page.getByRole('button',{name:'Record owner decision'}).click();
+ await expect(page.getByRole('alert').filter({hasText:'Computed gates do not permit'})).toBeVisible();
+ await page.getByRole('combobox',{name:'Owner decision',exact:true}).selectOption('PARK');
+ await page.getByRole('button',{name:'Record owner decision'}).click();
+ await expect(page.getByText('Owner decision recorded separately from computed score.',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Settings',exact:false}).first().click();
+ await expect(page.getByRole('heading',{name:'Access & retention'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Audit history'})).toBeVisible();
+ await page.getByRole('button',{name:'Portfolio',exact:false}).first().click();
+ await expect(page.getByText(ideaName,{exact:true})).toBeVisible();
+ await page.screenshot({path:'../work/m1-portfolio.png',fullPage:true});
+ expect(errors).toEqual([]);
+});
+test('Mobile navigation and logout protect the workspace',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await signIn(page);
+ await page.screenshot({path:'../work/m1-mobile.png',fullPage:true});
+ await page.getByRole('button',{name:'Settings',exact:false}).first().click();
+ await expect(page.getByRole('heading',{name:'Access & retention'})).toBeVisible();
+ // The mobile UI keeps owner logout in the top-level session control.
+ await page.getByRole('button',{name:'Log out',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Welcome back'})).toBeVisible();
+ await page.reload();await expect(page.getByRole('heading',{name:'Welcome back'})).toBeVisible();
+});

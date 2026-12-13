@@ -1,0 +1,13 @@
+{
+  "main_data_counts_unchanged": true,
+  "owner_account_preserved": true,
+  "qa_seed_or_cleanup_run_on_main": false,
+  "health": {
+    "status": "ok",
+    "milestone": "M2",
+    "rule_version": "pive-1.1-m1.1"
+  },
+  "ui_http_status": 200,
+  "unauthenticated_research_status": 401,
+  "remote_deployment": false
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=PIVE backup expiry cleanup (candidate)
+[Service]
+Type=oneshot
+User=piveops
+WorkingDirectory=/opt/pive/current
+ExecStart=/opt/pive/ops-venv/bin/python -m infra.ops.control prune --key-file /opt/pive/private/backup.key --folder /opt/pive/backups
+NoNewPrivileges=yes
+UMask=0077
