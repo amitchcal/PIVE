@@ -16,7 +16,7 @@ def main():
   @event.listens_for(engine,'before_cursor_execute')
   def capture(conn,cursor,statement,parameters,context,executemany):
    sql=statement.strip()
-   if re.match(r'^(CREATE|ALTER|GRANT|REVOKE|SET LOCAL|INSERT INTO pive\.alembic_version|UPDATE pive\.alembic_version)',sql,re.I):
+   if re.match(r'^(CREATE|ALTER|GRANT|REVOKE|DO|SET LOCAL|INSERT INTO pive\.alembic_version|UPDATE pive\.alembic_version)',sql,re.I):
     if parameters:raise ValueError('Unrendered SQL parameters; refuse incomplete export')
     statements.append(sql.rstrip(';')+';')
   with engine.begin() as conn:install(conn,reuse_local_role=True,schedule=False)

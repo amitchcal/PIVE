@@ -31,6 +31,7 @@ class Settings:
     cron_secret: str=field(default_factory=lambda:os.getenv('CRON_SECRET',''),repr=False)
     serverless: bool=False
     additional_origins: tuple[str,...]=()
+    auth_public_origin: str=''
 
     def __post_init__(self):
         # Explicit PIVE-prefixed configuration only; unrelated user/API credentials are never discovered.

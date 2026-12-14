@@ -130,8 +130,10 @@ def purge_expired(db: Session, cutoff=None):
     from backend.payment_storage import PaymentReconciliation,PaymentBinding,PaymentEvent,PaymentConnection
     from backend.calibration_storage import CalibrationReport,CalibrationOutcome,CalibrationForecast
     from backend.runtime_storage import RequestLimit
+    from backend.auth_storage import AuthChallenge
     cutoff=cutoff or now();counts={}
     counts['request_limits']=db.query(RequestLimit).filter(RequestLimit.expires_at<=cutoff).delete(synchronize_session=False)
+    counts['auth_challenges']=db.query(AuthChallenge).filter(AuthChallenge.expires_at<=cutoff).delete(synchronize_session=False)
     for cls in [CalibrationReport,CalibrationOutcome,CalibrationForecast,PaymentReconciliation,PaymentBinding,PaymentEvent,PaymentConnection,AnalyticsSnapshot,CommercialRecord,CommercialImport,ExperimentEvent,Cohort,Experiment,MarketObservation,MarketArtifact,MarketPlan]:
         rows=db.scalars(select(cls).where(cls.expires_at<=cutoff)).all();counts[cls.__tablename__]=len(rows)
         for row in rows:db.delete(row)
@@ -156,3 +158,4 @@ from backend import payment_storage as _payment_storage
 from backend import calibration_storage as _calibration_storage
 
 from backend import runtime_storage as _runtime_storage
+from backend import auth_storage as _auth_storage

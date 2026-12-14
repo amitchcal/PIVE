@@ -55,7 +55,8 @@ def install(conn,*,reuse_local_role=False,schedule=True,runtime_password=None):
     for table in Base.metadata.sorted_tables:
         name=table.name
         conn.exec_driver_sql(f'ALTER TABLE pive."{name}" ENABLE ROW LEVEL SECURITY')
-        conn.exec_driver_sql(f'CREATE POLICY pive_backend_only ON pive."{name}" TO pive_runtime USING (true) WITH CHECK (true)')
+        if not conn.scalar(text('SELECT EXISTS(SELECT 1 FROM pg_policies WHERE schemaname=:schema AND tablename=:table AND policyname=:policy)'),{'schema':'pive','table':name,'policy':'pive_backend_only'}):
+            conn.exec_driver_sql(f'CREATE POLICY pive_backend_only ON pive."{name}" TO pive_runtime USING (true) WITH CHECK (true)')
         policies.append(name)
     conn.exec_driver_sql('ALTER TABLE pive.alembic_version ENABLE ROW LEVEL SECURITY')
     for role in ['anon','authenticated','service_role']:
@@ -67,7 +68,7 @@ def install(conn,*,reuse_local_role=False,schedule=True,runtime_password=None):
     conn.exec_driver_sql('REVOKE ALL ON ALL FUNCTIONS IN SCHEMA pive FROM PUBLIC')
     statements=[]
     for table in reversed(Base.metadata.sorted_tables):statements.append(f'DELETE FROM pive."{table.name}" WHERE expires_at<=CURRENT_TIMESTAMP; GET DIAGNOSTICS n=ROW_COUNT; total=total+n;')
-    function='CREATE FUNCTION pive.purge_expired() RETURNS bigint LANGUAGE plpgsql SECURITY INVOKER SET search_path TO pg_catalog,pive AS $pive$ DECLARE n bigint; total bigint:=0; BEGIN '+' '.join(statements)+' RETURN total; END $pive$'
+    function='CREATE OR REPLACE FUNCTION pive.purge_expired() RETURNS bigint LANGUAGE plpgsql SECURITY INVOKER SET search_path TO pg_catalog,pive AS $pive$ DECLARE n bigint; total bigint:=0; BEGIN '+' '.join(statements)+' RETURN total; END $pive$'
     conn.exec_driver_sql(function);conn.exec_driver_sql('REVOKE ALL ON FUNCTION pive.purge_expired() FROM PUBLIC');conn.exec_driver_sql('GRANT EXECUTE ON FUNCTION pive.purge_expired() TO pive_runtime')
     cron=False
     if schedule:
@@ -76,7 +77,7 @@ def install(conn,*,reuse_local_role=False,schedule=True,runtime_password=None):
         existing=conn.scalar(text("SELECT count(*) FROM cron.job WHERE jobname='pive-retention-purge'"))
         if existing:raise ValueError('Retention schedule name already exists; refusing to change another job')
         conn.execute(text("SELECT cron.schedule('pive-retention-purge','*/15 * * * *','SELECT pive.purge_expired();')"));cron=True
-    return {'schema':'pive','schema_revision':conn.scalar(text('SELECT version_num FROM pive.alembic_version')),'tables_with_RLS':len(policies),'domain_tables':39,'transient_operational_tables':1,'retention_schedule_enabled':cron,'public_schema_modified':False,'existing_data_deleted':False,'runtime_role':ROLE}
+    return {'schema':'pive','schema_revision':conn.scalar(text('SELECT version_num FROM pive.alembic_version')),'tables_with_RLS':len(policies),'domain_tables':39,'transient_operational_tables':2,'retention_schedule_enabled':cron,'public_schema_modified':False,'existing_data_deleted':False,'runtime_role':ROLE}
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--env-file',default='.env.supabase');parser.add_argument('--inspect',action='store_true');args=parser.parse_args();path=Path(args.env_file).resolve();values=load_private(path);url=values.get('MIGRATION_DATABASE_URL','')

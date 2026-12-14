@@ -66,7 +66,7 @@ def backup(compose,key,folder):
             except concurrent.futures.TimeoutError:process.kill();raise RuntimeError('Snapshot helper timed out')
         meta=json.loads(raw);snapshot=meta.pop('snapshot_id')
         if not re.fullmatch(r'[0-9A-Fa-f-]+',snapshot):raise ValueError('Invalid snapshot identifier')
-        dumper=subprocess.Popen(compose.command('exec','-T','db','pg_dump','-U','pive_admin','-d','pive','-Fc','--no-owner','--exclude-table-data=public.sessions','--exclude-table-data=public.request_limits','--snapshot='+snapshot),stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+        dumper=subprocess.Popen(compose.command('exec','-T','db','pg_dump','-U','pive_admin','-d','pive','-Fc','--no-owner','--exclude-table-data=public.sessions','--exclude-table-data=public.request_limits','--exclude-table-data=public.auth_challenges','--snapshot='+snapshot),stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
         try:
             with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
                 future=pool.submit(dumper.stdout.read,MAX_DUMP+1)

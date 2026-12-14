@@ -9,16 +9,17 @@ from sqlalchemy.orm import Session
 from backend.config import Settings
 from backend.domain import Brief, now, utc, RULE_VERSION, WEIGHTS, digest, score
 from backend.storage import Owner,LoginSession,Idea,Offer,Rule,Score,Audit,engine_for,purge_expired
-from backend.security import password_hash
+from backend.security import password_hash,validate_password,PASSWORD_HELP
 
 def prompt_password_hash(label='Password'):
     """Retry user input without echoing passwords or writing a partial account."""
     while True:
-        value=getpass(f'{label} (12–256 characters; typing is hidden): ')
-        if not 12<=len(value)<=256:
-            print('Password must contain 12–256 characters. Please try again.')
+        value=getpass(f'{label} (8–256 characters; typing is hidden): ').strip()
+        try:validate_password(value)
+        except ValueError:
+            print(PASSWORD_HELP+' Please try again.')
             continue
-        if getpass('Confirm password: ')!=value:
+        if getpass('Confirm password: ').strip()!=value:
             print('Passwords did not match. Please try again.')
             continue
         return password_hash(value)
@@ -44,16 +45,23 @@ def main():
     args=parser.parse_args();engine=engine_for(Settings().database_url)
     with Session(engine) as db:
         if args.command=='purge':print(json.dumps(purge_expired(db)));return
-        existing=db.scalar(select(Owner).where(Owner.expires_at>now()))
+        email=(args.email or '').strip().lower()
+        existing=db.scalar(select(Owner).where(Owner.email==email,Owner.expires_at>now())) if email else None
+        if args.command=='seed' and not email:
+            accounts=db.scalars(select(Owner).where(Owner.expires_at>now())).all()
+            if len(accounts)==1:existing=accounts[0]
+            else:raise SystemExit('Use --email to select the account for fictional seeding')
         if args.command=='create-owner':
-            if existing:raise SystemExit('One owner already exists; public signup is not supported')
+            if existing:raise SystemExit('Account already exists; use reset-password')
             email=(args.email or input('Owner email: ')).strip().lower()
             if '@' not in email or len(email)>254:raise SystemExit('Valid owner email required')
             encoded=prompt_password_hash()
             db.add(Owner(email=email,password_hash=encoded));db.commit();print('Owner created. No password was logged.')
         elif args.command=='reset-password':
-            if not existing or args.email!=existing.email:raise SystemExit('Local recovery requires the current owner email')
+            if not existing:raise SystemExit('Local recovery requires the current owner email')
             existing.password_hash=prompt_password_hash('New password')
+            from backend.auth_storage import AuthChallenge
+            db.execute(delete(AuthChallenge).where(AuthChallenge.owner_id==existing.id))
             db.execute(delete(LoginSession).where(LoginSession.owner_id==existing.id))
             db.add(Audit(owner_id=existing.id,payload={'action':'auth.local_password_reset','metadata':{}},expires_at=min(now()+timedelta(days=90),utc(existing.expires_at))))
             db.commit();print('Password reset; all sessions revoked.')

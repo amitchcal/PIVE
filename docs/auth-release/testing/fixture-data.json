@@ -1,0 +1,12 @@
+{
+  "classification": "fictional QA only; never real commercial evidence",
+  "legacy_account": {"email": "qa-owner@example.test", "password": "fictional-browser-test-password", "purpose": "existing lowercase legacy password must still log in"},
+  "new_account": {"email_pattern": "qa-auth-<timestamp>@example.test", "password": "QaPass1!", "password_with_boundary_spaces": "  QaPass1!  ", "changed_password": "NewPass2!", "reset_password": "ResetPw3!"},
+  "invalid_passwords": ["QaPas1!", "qapass1!", "QAPASS1!", "QaPass!!", "QaPass11"],
+  "offer": {"name": "FICTIONAL engineering template QA", "product_type": "digital", "original_text": "Fictional generic Notion template idea", "audience": "Electrical Engineers", "problem": "Fictional repeated design documentation", "outcome": "Fictional less repeated work", "description": "Fictional template bundle", "geography": "India", "delivery_model": "Download", "channel": "Manual outreach", "price_minor": 0, "currency": "INR", "test_budget_minor": 0},
+  "evidence": {"criterion": "demand", "source": "Fictional browser fixture", "source_ref": "fixture:e2e:monthly-searches", "metric": "Fictional relevant monthly searches", "measurement": {"value": 2000, "unit": "monthly_searches", "verified": true, "deduplicated": true}, "expected_level": "4/5", "other_nine_criteria": "Unknown"},
+  "market": {"invalid_trends_index": 101, "valid_indices": [25, "<1"], "advertised_price_inr": 499, "advertised_price_is_paid_sales": false},
+  "financial": {"source": "frontend/tests/m5.spec.ts", "buyer_refs": "SHA-256 pseudonyms generated per test", "mode": "fixture", "no_real_transactions": true},
+  "payment": {"source": "frontend/tests/m6.spec.ts", "provider_mode": "fictional signed test callback", "no_outbound_payment_calls": true},
+  "calibration": {"source": "backend/qa_calibration.py and frontend/tests/m8.spec.ts", "horizon_days": 30, "historical_clock": "synthetic and explicitly fictional", "expected_displayed_contribution_inr": 230, "real_commercial_acceptance": false}
+}

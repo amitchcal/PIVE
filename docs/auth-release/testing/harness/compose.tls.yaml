@@ -1,0 +1,19 @@
+# Merge after compose.yaml and compose.qa.yaml, for the HTTPS test only.
+services:
+  api:
+    environment:
+      PIVE_ORIGIN: https://localhost:43143
+      COOKIE_SECURE: 'true'
+      PIVE_AUTH_TEST_EMAIL: 'false'
+      PIVE_RAZORPAY_TEST_ENABLED: 'false'
+      PIVE_RAZORPAY_TEST_API_ENABLED: 'false'
+  qa-tls:
+    build: {context: ., dockerfile: infra/staging/Caddy.Dockerfile}
+    ports: ['127.0.0.1:43143:8443']
+    networks: [web]
+    volumes: ['./docs/auth-release/testing/harness/Caddyfile:/etc/caddy/Caddyfile:ro']
+    tmpfs: ['/data:size=16m,mode=1777','/config:size=16m,mode=1777','/tmp:size=16m,mode=1777']
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m

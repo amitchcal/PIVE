@@ -20,7 +20,7 @@ def main():
         command.upgrade(cfg,'head')
         engine=create_engine(test_url)
         with engine.connect() as c:
-            assert c.scalar(text('SELECT version_num FROM alembic_version'))=='0007_serverless_runtime'
+            assert c.scalar(text('SELECT version_num FROM alembic_version'))=='0008_account_auth'
         engine.dispose()
         command.downgrade(cfg,'base')
         engine=create_engine(test_url)
@@ -30,7 +30,7 @@ def main():
         command.upgrade(cfg,'head')
         engine=create_engine(test_url)
         with engine.connect() as c:
-            assert c.scalar(text("SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name <> 'alembic_version'"))==40
+            assert c.scalar(text("SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name <> 'alembic_version'"))==41
         engine.dispose()
         command.downgrade(cfg,'0006_calibration')
         engine=create_engine(test_url)
@@ -38,7 +38,7 @@ def main():
             assert c.scalar(text("SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name <> 'alembic_version'"))==39
         engine.dispose()
         command.upgrade(cfg,'head')
-        print(json.dumps({'checks':['PostgreSQL initial upgrade','Disposable schema downgrade','Schema re-upgrade to40 tables','Cloud-only downgrade preserves39 domain tables','Cloud additive re-upgrade'],'passed':5,'failed':0,'application_database_touched':False}))
+        print(json.dumps({'checks':['PostgreSQL initial upgrade','Disposable schema downgrade','Schema re-upgrade to41 tables','Cloud-only downgrade preserves39 domain tables','Cloud additive re-upgrade'],'passed':5,'failed':0,'application_database_touched':False}))
     finally:
         if created:
             with control.connect() as c:c.exec_driver_sql(f'DROP DATABASE {name} WITH (FORCE)')

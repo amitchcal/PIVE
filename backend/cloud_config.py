@@ -20,6 +20,8 @@ def vercel_settings(environ=None):
     if not origins or any(not re.fullmatch(r'https://[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?',o) for o in origins):raise ValueError('Configure an exact HTTPS app origin')
     s=Settings(database_url=url,origin=origins[0],secure_cookies=True,maintenance=False,serverless=True,additional_origins=tuple(origins[1:]))
     s.maintenance=False;s.serverless=True;s.secure_cookies=True
+    s.auth_public_origin=env.get('PIVE_AUTH_PUBLIC_ORIGIN','') or s.origin
+    if not re.fullmatch(r'https://[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?',s.auth_public_origin):raise ValueError('Configure an exact HTTPS authentication email origin')
     # No provider costs, test payment callbacks, or outbound workflow dispatch in this release.
     s.allow_paid_research=False;s.allow_n8n_dispatch=False;s.razorpay_test_enabled=False;s.razorpay_test_api_enabled=False
     return s

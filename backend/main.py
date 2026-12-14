@@ -71,7 +71,7 @@ class HypothesisInput(Strict):
 
 def create_app(settings: Settings | None=None):
     settings=settings or Settings()
-    if not settings.secure_cookies and settings.origin not in {'http://localhost:3000','http://127.0.0.1:3000','http://localhost:3100','http://testserver'}:
+    if not settings.secure_cookies and settings.origin not in {'http://localhost:3000','http://127.0.0.1:3000','http://localhost:3100','http://localhost:43100','http://testserver'}:
         raise ValueError('Insecure cookies are allowed only for loopback local M1')
     engine=engine_for(settings.database_url)
     async def maintenance():
@@ -215,6 +215,9 @@ def create_app(settings: Settings | None=None):
         db.add(e);db.flush();audit(db,account,'evidence.created',e)
         return e
 
+    from backend.auth_routes import install_auth
+    install_auth(app,settings,db_session,owner,throttle,audit)
+
     @app.get('/api/v1/health')
     def health():return {'status':'ok','milestone':'M8','rule_version':RULE_VERSION}
     @app.get('/api/v1/ready')
@@ -228,7 +231,7 @@ def create_app(settings: Settings | None=None):
         if request.headers.get('origin') not in (settings.origin,*settings.additional_origins):raise HTTPException(403,'Same-origin login required')
         # One IP+account-independent bucket prevents email enumeration and distributed email guessing.
         throttle(('login',request.client.host if request.client else 'local'),5,900)
-        account=db.scalar(select(Owner).where(Owner.email==body.email.strip().lower(),Owner.expires_at>now()))
+        account=db.scalar(select(Owner).where(Owner.email==body.email.strip().lower(),Owner.expires_at>now()).with_for_update())
         valid=verify(body.password,account.password_hash if account else None)
         if not account or not valid:raise HTTPException(401,'Invalid email or password')
         token=secret();csrf=secret()
@@ -489,7 +492,7 @@ def create_app(settings: Settings | None=None):
     def audits(limit: int=25,cursor: str | None=None,account=Depends(owner),db: Session=Depends(db_session,scope='function')):return page(db,Audit,account,limit,cursor)
     @app.get('/api/v1/settings')
     def get_settings(account=Depends(owner)):
-        return {'commercial_connectors':commercial_health(),'market_connectors':market_health(),'research_connectors':research_health(settings),'rule_version':RULE_VERSION,'weights':WEIGHTS,'retention':{'days':90,'clock':'record_creation','derived':'earliest_source_expiry','source_code_and_specs':'excluded','exports':'external copies must be removed by owner at their embedded expiry'},'auth':{'mechanism':'email_password','idle_minutes':30,'absolute_hours':12,'recovery':'local_owner_command'},'connectors':[{'provider':p,'status':'unavailable','secret_reference':None} for p in ['Gemini','OpenAI','Google Ads','YouTube','Drive','Trends','Meta','Razorpay','n8n']],'enhancements':[{'id':'ENH-04','name':'AI idea refinement','milestone':'M2','status':'implemented mock/manual; live disabled'},{'id':'ENH-05','name':'Gmail OAuth','status':'deferred'}]}
+        return {'commercial_connectors':commercial_health(),'market_connectors':market_health(),'research_connectors':research_health(settings),'rule_version':RULE_VERSION,'weights':WEIGHTS,'retention':{'days':90,'clock':'record_creation','derived':'earliest_source_expiry','source_code_and_specs':'excluded','exports':'external copies must be removed by owner at their embedded expiry'},'auth':{'mechanism':'email_password','idle_minutes':30,'absolute_hours':12,'recovery':'email_reset_or_local_administrator','signup':'email_verification_required','password_minimum':8,'password_maximum':256,'verification_minutes':30,'reset_minutes':15},'connectors':[{'provider':p,'status':'unavailable','secret_reference':None} for p in ['Gemini','OpenAI','Google Ads','YouTube','Drive','Trends','Meta','Razorpay','n8n']],'enhancements':[{'id':'ENH-04','name':'AI idea refinement','milestone':'M2','status':'implemented mock/manual; live disabled'},{'id':'ENH-05','name':'Gmail OAuth','status':'deferred'}]}
     @app.get('/api/v1/usage')
     def usage(account=Depends(owner),db:Session=Depends(db_session,scope='function')):return research_usage(db,account)|{'paid_connectors_enabled':settings.allow_paid_research}
     @app.get('/api/v1/rule-sets')

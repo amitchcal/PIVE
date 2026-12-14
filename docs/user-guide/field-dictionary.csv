@@ -1,0 +1,297 @@
+﻿menu_or_section,field_or_control,meaning,sample_or_use
+1. Accounts,New user? Sign up,Opens registration,From the sign-in screen
+1. Accounts,Email,Your mailbox; trim spaces and lowercase,`analyst@example.com`; use your real inbox
+1. Accounts,Password,"Existing login credential, or proposed signup credential",Fictional `Template1!`
+1. Accounts,Confirm password,Re-enter proposed password,Same proposed password
+1. Accounts,Show / Hide,Reveals/masks the adjacent password locally,Avoid revealing on a shared screen
+1. Accounts,Create account,Requests email verification,Check inbox/spam; account is not active yet
+1. Accounts,Verify email,Confirms email ownership and activates a private workspace,"Open link and press confirmation; valid 30 minutes, once"
+1. Accounts,Open workspace,Signs in,Opens your Portfolio
+1. Accounts,Forgot password?,Opens email recovery,Enter your account email
+1. Accounts,Send reset link,Requests a recovery email,Same response for known/unknown addresses
+1. Accounts,New password,Replacement in recovery,Fictional `Revised2!`
+1. Accounts,Reset password,"Saves replacement, revokes all sessions","One-use link, valid 15 minutes; sign in again"
+1. Accounts,Back to sign in,Returns to login,No account created by this button
+1. Accounts,Log out / Sign out,Ends current session and clears visible data,Returns to Welcome back
+2. Navigation and Portfolio,Active idea,Idea being worked on,`FICTIONAL — Engineering templates`
+2. Navigation and Portfolio,Offer version,Immutable scope version with its own evidence,`Version 1`
+2. Navigation and Portfolio,New idea,Starts a blank brief,Save before adding evidence
+2. Navigation and Portfolio,Search ideas,Matches names/audiences,`Electrical Engineers`
+2. Navigation and Portfolio,Type filter,Product category,`digital`
+2. Navigation and Portfolio,Geography filter,Market,`India`
+2. Navigation and Portfolio,Stage filter,Computed recommendation or UNSCORED,`PARK`
+2. Navigation and Portfolio,Minimum PCVI,"Commercial score lower bound, 0–100",`50`
+2. Navigation and Portfolio,Minimum ECI,"Evidence quality lower bound, 0–100",`70`
+2. Navigation and Portfolio,Maximum spend minor units,Recorded research spend ceiling in paise,`10000` = ₹100
+2. Navigation and Portfolio,Archived,Shows archived rather than active ideas,Check to find archived work
+2. Navigation and Portfolio,Apply filters,Applies choices,Empty results do not mean no ideas exist
+2. Navigation and Portfolio,Compare checkbox,Adds a loaded idea to comparison,Select two; compare scope/rules/cutoffs
+2. Navigation and Portfolio,Idea name,Opens the idea,Click its table name
+2. Navigation and Portfolio,Archive / Restore,Hides/restores; does not erase history,Archive unused work
+2. Navigation and Portfolio,Load more,Next result page,Available if more records exist
+3. Idea brief,Name,"Working title, maximum 160 characters",`Engineering handover templates`
+3. Idea brief,Product Type,"physical_d2c, digital, course, saas, b2b_service",`digital`
+3. Idea brief,Original Text,"Initial idea, maximum 5,000 characters",`Notion templates for Electrical Engineers`
+3. Idea brief,Audience,Buyer definition; evidence must match,`Independent Electrical Engineers in India`
+3. Idea brief,Problem,Buyer difficulty,`Project handovers require repetitive documentation`
+3. Idea brief,Outcome,Intended result; not a proven claim,`Prepare a consistent handover checklist`
+3. Idea brief,Description,Product/service received,`Notion workspace with example checklists`
+3. Idea brief,Geography,Market scope,`India`
+3. Idea brief,Delivery Model,Delivery method,`Digital download with setup guide`
+3. Idea brief,Channel,Proposed route to buyers,`Engineering association outreach`
+3. Idea brief,Price Minor,Integer minor-unit asking price,`99900` = ₹999
+3. Idea brief,Currency,Three uppercase letters,`INR`
+3. Idea brief,Assumptions,Optional unvalidated beliefs,`Assume buyers use Notion; interview first`
+3. Idea brief,Test Budget Minor,Proposed test allowance in paise,"`200000` = ₹2,000"
+4. Research,Provider / Research provider,Extraction adapter,`Gemini adapter`
+4. Research,Execution / Research execution,"Mock, manual consumer export, prepared n8n job or separately enabled live API",`Mock · no API call`
+4. Research,Purpose / Research purpose,Research gaps or interpretation/refinement,`Idea interpretation & refinement`
+4. Research,Maximum job cost (INR),"Maximum authorized charge, rupees",`0` for mock/manual
+4. Research,Research queries,One per line; 1–5; each 1–500 characters,`Which handover tasks repeat for independent engineers?`
+4. Research,Reason for exceeding ₹100 idea target,Why an override is needed,`Owner-approved additional source review`
+4. Research,Source catalog JSON,Dated original source array,`[]` for an unsupported mock demonstration
+4. Research,Imported report checkboxes,Reports to include as context,Select only relevant exports
+4. Research,Approve research run,Explicit scope/cost permission,Tick after review
+4. Research,Research export file,"UTF-8 .md/.txt/.json, maximum 10 MiB",`fictional-research.md`
+4. Research,Source application,Origin label,`Consumer Deep Research export`
+4. Research,Original-source verification notes,Source/metric/date/scope checks,`Checked original export and matching India audience`
+4. Research,Source checked checkbox,Attestation of those checks,Tick only when true
+4. Research,Proposed idea wording,Editable tagline/variant title,`Handover templates for independent Electrical Engineers`
+4. Research,Proposed idea changes,JSON changed brief fields,"`{""audience"":""Independent Electrical Engineers in India""}`"
+4. Research,Suggestion review reason,Why accept/reject; minimum 3 characters,`Narrower buyer and task can be tested`
+4. Research,Final amount (INR),Confirmed final uncertain-job billing,`0` only if final bill proves no charge
+4. Research,Provider billing / statement reference,Stable final bill identifier,`record:provider-bill-001`
+4. Research,Reconciliation notes,Basis for settlement; minimum 5 characters,`Final statement and charge status checked`
+4. Research,Final billing checkbox,"This is final, not assumed zero",Leave unchecked while unresolved
+4. Research,source_ref,Original public URL or record: identifier,`record:research-001`
+4. Research,label,Source name,`Fictional checked export`
+4. Research,artifact_text,"Source text, up to 20,000 characters","`Fictional report: 2,000 qualified monthly searches`"
+4. Research,observed_at,Original UTC observation date,Actual past timestamp with Z
+4. Research,geography,Matching market,`India`
+4. Research,audience,Matching buyer,`Independent Electrical Engineers in India`
+4. Research,metric,Actual measurement,`Relevant monthly searches`
+4. Research,criterion,Supported scoring criterion,`demand`
+4. Research,measurement,Structured quantitative aggregate,See Evidence dictionary
+4. Research,limitations,Bias/constraints,`Fictional test fixture; no market claim`
+4. Research,origin_expires_at,Optional original retention deadline,Never extend the source deadline
+5. Market,Unvalidated hypothesis,Proposition to investigate,`Engineers need repeatable handover checklists`
+5. Market,Plan queries,"Questions, one per line",`Which alternatives do engineers currently buy?`
+5. Market,Prospective success signal,Future support you seek,`Ten qualified interviews with dated notes`
+5. Market,Source checkboxes,Planned manual sources,"manual, trends, google_ads, youtube, google_drive, meta_ad_library"
+5. Market,Plan review checkbox,Reviewed sources and ₹0 collection,Tick after review
+5. Market,Original source URL or record ID,Reference for next import/observation,`record:competitor-page-001`
+5. Market,Source observed at,"Original observation time, local input",Actual past date
+5. Market,Data window starts / ends,Source reporting period,Prior 90-day reporting window
+5. Market,"Keyword, topic or research query",Exact query behind source,`electrical project handover template`
+5. Market,Why this matches buyer/geography,"Scope justification, minimum 5 characters",`Original source explicitly covers Indian engineers`
+5. Market,Source limitations and sampling bias,What cannot be established,"`One public page; price only, no sales proof`"
+5. Market,Rights/minimization checkbox,Retention permission and minimized personal data,Tick only when true
+5. Market,Source format,"Trends CSV, Ads JSON, YouTube JSON or Drive export",`Google Trends CSV`
+5. Market,Market source file,"UTF-8, maximum 10 MiB",`fictional-trends.csv`
+5. Market,drive_file_id,Declared original Drive file ID,Copy permitted file ID
+5. Market,drive_folder_id,Declared original Drive folder ID,Copy permitted folder ID
+5. Market,drive_revision,Declared report revision,`revision-001`
+5. Market,Observation source,Manual or Meta Ad Library,`Manual original source`
+5. Market,Category,"competitor, price, alternative, reach, pain, demand",`alternative`
+5. Market,Observation title,2–300 characters,`Fictional engineering checklist pack`
+5. Market,Exact observation or source excerpt,"5–5,000 characters",`Page lists a downloadable checklist`
+5. Market,Observed asking price,Optional rupee amount,`999`
+5. Market,Currency,Three uppercase letters,`INR`
+5. Market,"Price basis, period and tax context",What price includes,`One-time download; tax inclusion unclear`
+5. Market,Market category filter,Display category,`price`
+5. Market,Keyword qualification and overlap review,Scope/deduplication review,`Close variants overlap; did not sum them`
+5. Market,Source verification reason,Why original supports metric,"`Checked export, query and date window`"
+5. Market,Qualified-source checkbox,Confirms source/scope/overlap checks,Tick after checking
+6. Evidence,Evidence file,"UTF-8 CSV/JSON array; ≤10 MiB / 10,000 rows",`fictional-evidence.json`
+6. Evidence,Criterion,Scoring dimension,`demand`
+6. Evidence,Metric,Measurement name,`Relevant monthly searches`
+6. Evidence,Provider / source,Original source name,`Fictional checked export`
+6. Evidence,URL or record ID,Original reference,`record:searches-001`
+6. Evidence,Observed at,"Original observation, local time",Actual prior date/time
+6. Evidence,Duplicate group,Optional identity for overlapping sources,`engineering-searches-december`
+6. Evidence,Measurement JSON,Aggregate and qualification flags,Example below
+6. Evidence,Exact excerpt / manual source notes,Original factual source content,"`Fictional fixture reports 2,000 searches`"
+6. Evidence,Limitations,Bias and constraints,`Fictional QA data; not real demand`
+6. Evidence,Supersedes evidence ID,Earlier same-offer/criterion record corrected,Copy earlier retained ID
+6. Evidence,Action,"approve, reject, conflict, withdraw",`approve` after review
+6. Evidence,Provenance (P),"Source traceability/trust, 0 / 0.5 / 1",`1` if meets rule
+6. Evidence,Relevance (T),"Scope/metric relevance, 0 / 0.5 / 1",`1` for matching buyer/geography
+6. Evidence,Adequacy (A),"Sample/measurement adequacy, 0 / 0.5 / 1",Only `1` is eligible for scoring
+6. Evidence,Verification status,How source was checked,`Original export checked manually`
+6. Evidence,Review reason,Why this action and grades,`Checked source scope and deduplication`
+6. Evidence,value,Nonnegative measured count/numerator/metric,`2000` demand searches
+6. Evidence,denominator,Share total or comparison model total,`10` qualified interviewees
+6. Evidence,sample_size,Qualified sample; share denominator must equal it,`10`
+6. Evidence,unit,Accepted criterion-specific unit,demand: monthly_searches (consumer) or reachable_accounts (B2B); pain/urgency/existing_spend/differentiation: share; market_size: ratio; reachability: cost_ratio; willingness: buyers; economics: contribution_ratio; repeatability: cohorts
+6. Evidence,verified,Original measurement checked,`true` after review
+6. Evidence,deduplicated,Overlap removed/reviewed,`true` after keyword-overlap check
+6. Evidence,qualified,People/accounts match intended buyer,`true` if documented
+6. Evidence,neutral_comparison,Neutral differentiation comparison,`true` if study design supports it
+6. Evidence,credible_cost_model,Documented market/break-even model,`true` after model review
+6. Evidence,matched_annual_horizon,Market/model periods both annual,`true` when aligned
+6. Evidence,acquisition_unit,Per-visit or per-lead acquisition basis,`visits` or `leads`
+6. Evidence,attributable_costs_complete,All attributable costs included,`true` after reconciliation
+6. Evidence,test_registered,Preregistered commercial test exists,`true` only with retained plan
+6. Evidence,qualified_visitors,Independent consumer exposure,`200`
+6. Evidence,target_accounts,Qualified B2B accounts,`20`
+6. Evidence,discoveries,Qualified B2B discoveries,`10`
+6. Evidence,proposals,Qualified B2B proposals,`5`
+6. Evidence,independent_buyers,Distinct retained net-paid buyers,`5` with five buyer_refs
+6. Evidence,buyer_refs,Distinct opaque buyer identifiers,"Array of pseudonyms, never emails"
+6. Evidence,reconciled_through,Exact UTC financial cutoff,Actual retained cutoff
+6. Evidence,net_revenue,Net revenue in a consistent monetary basis,`5000` after adjustments
+6. Evidence,contribution,Net revenue minus attributable variable costs,`1000` in same basis; may be negative
+6. Evidence,costs_documented,Cost sources available,`true` after review
+6. Evidence,cost_basis,Actual or conservative estimated costs,`actual` / `conservative_estimate`
+6. Evidence,cohort_ids,Distinct compared cohort IDs,"`[""COPY_COHORT_A"",""COPY_COHORT_B""]`"
+6. Evidence,successful_cohort_ids,Subset meeting frozen policy,"`[""COPY_COHORT_A""]`"
+6. Evidence,cohort_buyer_refs,Buyers by cohort; overlap is checked,"`{""COPY_COHORT_A"":[""opaque-buyer-ref""]}`"
+6. Evidence,cohort_contributions,Contribution keyed by cohort,"`{""COPY_COHORT_A"":1000}`"
+6. Evidence,cohort_exposures,Qualified exposure count by cohort,"`{""COPY_COHORT_A"":200}`"
+6. Evidence,cohort_discoveries,B2B discoveries by cohort,"`{""COPY_COHORT_A"":10}`"
+6. Evidence,cohort_proposals,B2B proposals by cohort,"`{""COPY_COHORT_A"":5}`"
+6. Evidence,cohort_min_buyers,Frozen independent-buyer minimum,`5` consumer fixture
+6. Evidence,success_policy,Exact cohort success definition,`Five distinct net-paid buyers and positive contribution`
+6. Evidence,limitations,Measurement-specific caveats,`Fictional QA aggregate only`
+7. Scorecard,Score cutoff,Local timestamp; blank means now,Blank for current snapshot
+7. Scorecard,Approved evidence checkboxes,Reviewed source bundles to include,One supported aggregate per criterion
+7. Scorecard,Delivery Ready,Owner fulfilment attestation,Tick only after review
+7. Scorecard,Legal Ready,Owner legal/refund attestation,Tick only after review
+7. Scorecard,No Feasible Change,Owner assessment of remaining corrective options,Requires supporting rationale
+7. Scorecard,Supporting readiness / change rationale,Basis for attestations,`Delivery checklist reviewed; legal review pending`
+7. Scorecard,Score history,Retained snapshot selector,Select date/ID
+7. Scorecard,PCVI,"Weighted commercial points, out of 100",Demand level 4 at weight 10 earns 8
+7. Scorecard,Evidence quality / ECI,"Weighted source quality, out of 100",Not success probability
+7. Scorecard,Coverage,Sum of weights with eligible levels,Only demand eligible → 10%
+7. Scorecard,Upper bound,PCVI plus uncovered weight,PCVI 8 + uncovered 90 = 98
+7. Scorecard,Recommendation / blockers,Rule result and missing gates,PARK while evidence incomplete
+7. Scorecard,Criterion / Weight / Level / Points,"Name, importance, 0–5 level, earned points",demand / 10 / 4 / 8
+7. Scorecard,P / R / T / A,"Provenance, recency, relevance, adequacy",Recency derived from original date
+7. Scorecard,Quality,Mean of four grades for eligible criterion,`(P+R+T+A)/4`
+7. Scorecard,Evidence / gaps,Source IDs or eligibility reason codes,UNVERIFIED_MEASUREMENT needs source review
+7. Scorecard,Frozen inputs / reproduction hash,Original inputs and SHA256,"Reproduce, do not edit history"
+8. Decisions and calibration,Owner decision,"PARK, PIVOT, NO_GO, GO_PILOT, GO_SCALE, EXCEPTION",PARK pending interviews
+8. Decisions and calibration,Reason,Why this decision,`Gather qualified evidence before investing`
+8. Decisions and calibration,Exception scope and reason,Required only for EXCEPTION,`Limited noncommercial exploration; no spend approval`
+8. Decisions and calibration,Original score snapshot,Retained prospective score,Select actual snapshot
+8. Decisions and calibration,Forecast experiment,Registered cohort linked before collection,Select matching test
+8. Decisions and calibration,Forecast registration reason,Why link is appropriate; ≥10 characters,`Freeze score before independent collection`
+8. Decisions and calibration,Compare forecast checkbox,Includes forecast in report,Select comparable retained tests
+8. Decisions and calibration,Outcome forecast,Which prospective test to review,Select actual forecast
+8. Decisions and calibration,Outcome horizon,Follow-up period,30 / 60 / 90 days
+8. Decisions and calibration,Reconciled horizon snapshot,Analytics source at exact due cutoff,Select matching completed cohort snapshot
+8. Decisions and calibration,Outcome source review reason,Source/completeness basis; ≥10 characters,`Checked complete originals through exact due cutoff`
+8. Decisions and calibration,Exact-cutoff/cohort checkbox,Confirms original-source checks,Tick after reconciliation
+8. Decisions and calibration,Report horizon,Common comparison horizon,30 / 60 / 90 days
+8. Decisions and calibration,Review reason,Why comparison valid; ≥10 characters,`Compare independent tests under frozen common policy`
+9. Experiments,Experiment title,"Name, 5–200 characters",`FICTIONAL engineering-template test`
+9. Experiments,Campaign / UTM campaign key,"Stable attribution key, letters/digits/underscore/hyphen",`fictional_engineering_01`
+9. Experiments,Test hypothesis,"Prospective proposition, ≥10 characters",`Qualified engineers will buy the documented pack`
+9. Experiments,Prospective success and exposure notes,"Planned success/sample criteria, ≥10 characters",`Five net-paid buyers and positive contribution`
+9. Experiments,Collection starts / ends,Planned local dates; real start must be future,Tomorrow through seven days later
+9. Experiments,Authorized acquisition budget (INR),"Acquisition spending cap, rupees",`2000`
+9. Experiments,Allowable acquisition cost per qualified unit (INR),Maximum per selected unit,`10`
+9. Experiments,Acquisition unit,Qualified visits or leads,Qualified visits
+9. Experiments,Minimum net paid buyers,"Distinct buyer threshold; consumer ≥5, B2B ≥2",`5`
+9. Experiments,Minimum qualified consumer visitors,"Consumer exposure, ≥200",`200`
+9. Experiments,Minimum B2B target accounts,"B2B exposure, ≥20",`20`
+9. Experiments,Minimum B2B discoveries,"B2B discoveries, ≥10",`10`
+9. Experiments,Minimum B2B proposals,"B2B proposals, ≥5",`5`
+9. Experiments,Landing page / offer reference,Public offer URL or record reference,`record:fictional-offer-page`
+9. Experiments,Published refund / early-access terms,"Original buyer disclosures, ≥10 characters",`Fictional refunds reviewed within 14 days`
+9. Experiments,Refund resolution window (days),"Maturation window, 0–60",`14`
+9. Experiments,Replaces earlier plan ID,Optional superseded experiment,Copy earlier actual ID
+9. Experiments,Stop rule,"Owner stopping conditions, ≥10 characters","`Stop at cap, end, legal/delivery issue or fraud`"
+9. Experiments,Fictional QA fixture only,Excludes test data from real validation,Tick for manual examples
+9. Experiments,Experiment / cohort,Registered plan selection,Select the fictional plan
+9. Experiments,Owner experiment action,"authorize, start, stop, complete",Authorize reviewed plan
+9. Experiments,Stop reason,"owner, budget, window, legal, delivery, fraud",budget at cap
+9. Experiments,Action reason,"Why action, ≥10 characters",`Fictional test stopped at its budget cap`
+9. Experiments,Three real M4 score IDs,Real-methodology audit evidence for real authorization,"Three retained IDs, comma-separated"
+9. Experiments,Methodology-reviewed checkbox,Independent reproduction/source/rule attestation,QA does not satisfy this gate
+9. Experiments,Delivery ready checkbox,Real fulfilment readiness,Tick only when true
+9. Experiments,Legal/refund-ready checkbox,Real disclosure readiness,Tick only when true
+9. Experiments,Plan-policy checkbox,Threshold/budget/payment/attribution/cost/FX approval,Review all before ticking
+10. Analytics,Experiment / cohort,Test being analysed,Select the fictional registered cohort
+10. Analytics,Commercial source file,"UTF-8 CSV/JSON, ≤10 MiB / 10,000 rows",`fictional-commercial.json`
+10. Analytics,Reconciliation cutoff,Latest included local timestamp; not future,Completed collection cutoff
+10. Analytics,Original statement / record reference,Support for all totals,`record:statement-001`
+10. Analytics,Statement captures including tax (INR),"Gross captured total, rupees",`5000`
+10. Analytics,Statement refunds including refunded tax (INR),"Processed refunds, rupees",`0` only if checked
+10. Analytics,Statement costs including fixed costs (INR),"Complete cost total, rupees",`1000`
+10. Analytics,Reconciliation notes,"Completeness explanation, ≥10 characters",`Checked complete fictional sources through cutoff`
+10. Analytics,Original-source checked checkbox,Payment/refund/cost review,Tick after checking originals
+10. Analytics,Costs complete checkbox,"All attributable variable costs, including labour",Tick only when complete
+10. Analytics,Independent visitor checkbox,Visitor denominator represents distinct people,Not undeduplicated sessions
+10. Analytics,Zero cost category checkboxes,Explicitly confirmed zero in each omitted category,Missing is not zero
+10. Analytics,Metric to review,"willingness, economics or reachability",Contribution economics
+10. Analytics,Original-source review notes,"Basis for promotion, ≥10 characters",`Checked receipts and all variable costs`
+10. Analytics,Original-source/scope checkbox,Confirms review and matching scope,Tick only after checking
+10. Analytics,Independent cohort selection,Real reconciled comparable snapshots,Select nonoverlapping buyer cohorts
+10. Analytics,Independent-cohort source review notes,"Basis for independence, ≥10 characters",`Checked distinct buyers and matching cutoff policy`
+10. Analytics,Original cohort/independent-buyer checkbox,Confirms retained source review,Fixtures never qualify
+10. Analytics,kind,"capture, refund, cost, traffic, intent",`capture`
+10. Analytics,source_system,"manual, provider_statement, ga4, google_ads, meta_ads, flexifunnels, crm",provider_statement for payment proof
+10. Analytics,event_ref,Stable original event ID; duplicate prevention,`fixture_capture_001`
+10. Analytics,source_ref,Original public URL or record: reference,`record:statement-001`
+10. Analytics,occurred_at,Original UTC event time; not future,Actual source timestamp with Z
+10. Analytics,campaign_key,Exact frozen attribution key,`fictional_engineering_01`
+10. Analytics,utm_source / utm_medium / utm_content / utm_term,Original attribution details,association / outreach / checklist / engineering
+10. Analytics,cohort_ref / offer_ref,Optional matching PIVE IDs,Copy actual retained IDs
+10. Analytics,currency,"INR, USD, EUR, GBP, JPY",`INR`
+10. Analytics,amount_minor,Original currency integer minor units,"`100000` = ₹1,000 for INR"
+10. Analytics,tax_minor,"Included tax, not additional tax",`0` if documented tax-free
+10. Analytics,fx,Foreign-currency object; omit for INR,Contains fields below
+10. Analytics,fx.inr_per_unit,Positive INR per major foreign unit,`85`
+10. Analytics,fx.source_ref,Original booked FX reference,`record:fx-001`
+10. Analytics,fx.observed_at,Original conversion UTC date,Actual past source timestamp
+10. Analytics,order_ref,Original capture/refund order linkage,`fixture_order_001`
+10. Analytics,buyer_ref,ref_ plus 64 lowercase hex characters,"SHA256/HMAC pseudonym, never email"
+10. Analytics,new_buyer,New-buyer status; null if unknown,`true` if supported
+10. Analytics,payment_type,sale or reservation; reservations excluded,`sale`
+10. Analytics,category,Cost category for cost rows,`ad_spend`
+10. Analytics,expense_ref,Stable unique expense/allocation ID,`fixture_expense_001`
+10. Analytics,visitor_refs,Distinct opaque visitors,Array of ref_ + 64 hex pseudonyms
+10. Analytics,lead_refs,Distinct opaque leads,Same format for leads
+10. Analytics,account_refs,Distinct B2B target accounts,Same format for accounts
+10. Analytics,discovery_refs,Distinct B2B discoveries,Same format for discoveries
+10. Analytics,proposal_refs,Distinct B2B proposals,Same format for proposals
+10. Analytics,reported_visitors,Optional reported total; not identity proof,`200`
+10. Analytics,qualified,Meets buyer/exposure qualification,`true` after review
+10. Analytics,costs_basis,actual or conservative_estimate,`actual`
+10. Analytics,notes,"Source explanation, ≥5 characters",`Fictional statement row checked`
+10. Analytics,supersedes_id,Optional corrected PIVE record ID,Copy earlier retained ID
+10. Analytics,Razorpay test account ID,Dedicated configured test account,`acc_Fictional`
+10. Analytics,Test-mode account checkbox,Account/secret are test-only,Never use live account
+10. Analytics,Test payment connection,Existing test binding,Select actual connection
+10. Analytics,Test payment ID,Original test identifier,`pay_Fictional001`
+10. Analytics,Independent buyer pseudonym,Fictional cohort mapping,ref_ plus 64 lowercase hex characters
+10. Analytics,Test order reference,Stable test order,`fictional_order_001`
+10. Analytics,Complete test statement JSON,Complete original through cutoff,Fields below
+10. Analytics,cutoff_at,Statement UTC cutoff,Actual past cutoff
+10. Analytics,statement_ref,Original statement reference,`fixture:statement`
+10. Analytics,source_checked,Original statement reviewed,`true` when supported
+10. Analytics,complete_through_cutoff,Complete activity included,`true` when supported
+10. Analytics,payments / refunds,Original payment/refund arrays,Use current payment contract format
+10. Analytics,payments[].payment_ref,Captured test payment identifier,`pay_Fictional001`
+10. Analytics,payments[].amount,"Positive integer INR paise, not rupees",`10000` = ₹100
+10. Analytics,payments[].currency,INR only in test ledger,`INR`
+10. Analytics,refunds[].refund_ref,Processed test refund identifier,`rfnd_Fictional001`
+10. Analytics,refunds[].payment_ref,Original refunded payment,`pay_Fictional001`
+10. Analytics,refunds[].amount,Positive refunded integer paise,`1000` = ₹10
+10. Analytics,refunds[].currency,INR only,`INR`
+11. Settings,Current password,Reauthentication before change,"Your real credential, never a manual example"
+11. Settings,New password,Replacement following new policy,Fictional `Revised2!`
+11. Settings,Confirm new password,Re-enter replacement after trimming,Same replacement
+11. Settings,Change password,Updates credential and revokes every session,Sign in again
+11. Settings,Authentication / Recovery,Login/recovery methods,Verified email/password; reset email or administrator command
+11. Settings,Session,Idle / absolute limit,30 minutes / 12 hours
+11. Settings,Retention,Maximum lifetime / source inheritance,"90 days, sometimes shorter"
+11. Settings,Export retained project data,This account's retained domain data,Keep private; delete at embedded expiries
+11. Settings,Rule version,Formula identifier,`pive-1.1-m1.1`
+11. Settings,Monthly API allowance,Baseline research allowance,"₹1,500"
+11. Settings,Research target / idea,Target before explicit override,₹100
+11. Settings,Actual / reserved,Settled/held research amounts,Held is not necessarily spent
+11. Settings,Connector health,Configuration/availability,Unavailable → manual fallback
+11. Settings,Secret reference,"Integration reference, not credential input",Never enter secrets in notes
+11. Settings,Audit: When / Action / Entity reference,"Timestamp, event and affected ID","auth.password_changed, without credential contents"

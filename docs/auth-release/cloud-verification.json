@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "project_ref": "eqwfxqmjngulcdvjbexx",
+  "revision": "0008_account_auth",
+  "domain_tables": 39,
+  "operational_tables": 2,
+  "migration_metadata_tables": 1,
+  "rls_enabled_tables": 42,
+  "existing_accounts_before": 1,
+  "existing_accounts_after": 1,
+  "ideas_before": 0,
+  "ideas_after": 0,
+  "auth_challenges_after": 0,
+  "browser_roles_can_select_challenges": false,
+  "runtime_can_lock_id": true,
+  "runtime_can_update_password_hash": false,
+  "immutable_challenge_trigger": true,
+  "retention_includes_challenges": true,
+  "retention_schedule_active": true,
+  "supabase_warning_or_critical_issues": 0,
+  "security_performance_health_checks": "complete",
+  "production_deployment_performed": false
+}

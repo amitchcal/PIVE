@@ -13,7 +13,7 @@ def metadata(connection):
     for table in Base.metadata.sorted_tables:
         # Authentication sessions are deliberately not recoverable from backup.
         hasher=hashlib.sha256();hasher.update(b'[');count=0
-        rows=[] if table.name in {'sessions','request_limits'} else connection.execution_options(yield_per=500).execute(select(table).order_by(table.c.id)).mappings()
+        rows=[] if table.name in {'sessions','request_limits','auth_challenges'} else connection.execution_options(yield_per=500).execute(select(table).order_by(table.c.id)).mappings()
         for raw in rows:
             row=dict(raw)
             if row.get('expires_at') is not None:

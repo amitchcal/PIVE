@@ -17,24 +17,24 @@ def local_cli(tmp_path,monkeypatch):
     yield engine
     engine.dispose()
 def setup_owner(monkeypatch):
-    values=iter(['fictional-cli-test-password']*2)
+    values=iter(['Fictional-cli-test-password1!']*2)
     monkeypatch.setattr(cli,'getpass',lambda _:next(values))
     monkeypatch.setattr(sys,'argv',['cli','create-owner','--email','owner@example.test']);cli.main()
 def test_local_owner_setup_and_password_hash(local_cli,monkeypatch):
     setup_owner(monkeypatch)
     with Session(local_cli) as db:
         o=db.scalar(select(Owner));assert o.email=='owner@example.test'
-        assert o.password_hash!='fictional-cli-test-password' and verify('fictional-cli-test-password',o.password_hash)
+        assert o.password_hash!='Fictional-cli-test-password1!' and verify('Fictional-cli-test-password1!',o.password_hash)
 def test_local_reset_revokes_all_sessions(local_cli,monkeypatch):
     setup_owner(monkeypatch)
     with Session(local_cli) as db:
         o=db.scalar(select(Owner));db.add(LoginSession(id='session',owner_id=o.id,csrf_hash='hash',expires_at=now()+timedelta(hours=1)));db.commit()
-    values=iter(['different-fictional-password']*2);monkeypatch.setattr(cli,'getpass',lambda _:next(values))
+    values=iter(['Different-fictional-password1!']*2);monkeypatch.setattr(cli,'getpass',lambda _:next(values))
     monkeypatch.setattr(sys,'argv',['cli','reset-password','--email','owner@example.test']);cli.main()
     with Session(local_cli) as db:
         assert not db.scalars(select(LoginSession)).all()
-        assert verify('different-fictional-password',db.scalar(select(Owner)).password_hash)
-def test_no_second_owner(local_cli,monkeypatch):
+        assert verify('Different-fictional-password1!',db.scalar(select(Owner)).password_hash)
+def test_no_duplicate_email(local_cli,monkeypatch):
     setup_owner(monkeypatch)
     with pytest.raises(SystemExit):setup_owner(monkeypatch)
 def test_seed_exactly_three_fictional_offers_and_snapshots(local_cli,monkeypatch):
@@ -46,7 +46,7 @@ def test_seed_exactly_three_fictional_offers_and_snapshots(local_cli,monkeypatch
 
 @pytest.mark.parametrize('invalid',['','short','x'*257])
 def test_invalid_setup_password_reprompts_without_traceback(local_cli,monkeypatch,capsys,invalid):
-    good='fictional-retry-password'
+    good='Fictional-retry-password1!'
     values=iter([invalid,good,good])
     monkeypatch.setattr(cli,'getpass',lambda _:next(values))
     monkeypatch.setattr(sys,'argv',['cli','create-owner','--email','owner@example.test'])
@@ -57,8 +57,8 @@ def test_invalid_setup_password_reprompts_without_traceback(local_cli,monkeypatc
     with Session(local_cli) as db:assert verify(good,db.scalar(select(Owner)).password_hash)
 
 def test_mismatched_passwords_retry_before_creating_owner(local_cli,monkeypatch,capsys):
-    good='fictional-final-password'
-    values=iter(['fictional-first-password','fictional-other-password',good,good])
+    good='Fictional-final-password1!'
+    values=iter(['Fictional-first-password1!','Fictional-other-password1!',good,good])
     monkeypatch.setattr(cli,'getpass',lambda _:next(values))
     monkeypatch.setattr(sys,'argv',['cli','create-owner','--email','owner@example.test'])
     cli.main()
@@ -69,7 +69,7 @@ def test_reset_invalid_password_keeps_account_and_sessions_until_valid(local_cli
     setup_owner(monkeypatch)
     with Session(local_cli) as db:
         o=db.scalar(select(Owner));db.add(LoginSession(id='existing-session',owner_id=o.id,csrf_hash='hash',expires_at=now()+timedelta(hours=1)));db.commit()
-    values=iter(['short','fictional-reset-password','fictional-reset-password'])
+    values=iter(['short','Fictional-reset-password1!','Fictional-reset-password1!'])
     count=0
     def password(_):
         nonlocal count
@@ -77,10 +77,10 @@ def test_reset_invalid_password_keeps_account_and_sessions_until_valid(local_cli
         if count==2:
             with Session(local_cli) as db:
                 assert db.get(LoginSession,'existing-session')
-                assert verify('fictional-cli-test-password',db.scalar(select(Owner)).password_hash)
+                assert verify('Fictional-cli-test-password1!',db.scalar(select(Owner)).password_hash)
         return next(values)
     monkeypatch.setattr(cli,'getpass',password)
     monkeypatch.setattr(sys,'argv',['cli','reset-password','--email','owner@example.test']);cli.main()
     with Session(local_cli) as db:
         assert not db.scalars(select(LoginSession)).all()
-        assert verify('fictional-reset-password',db.scalar(select(Owner)).password_hash)
+        assert verify('Fictional-reset-password1!',db.scalar(select(Owner)).password_hash)

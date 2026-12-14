@@ -1,6 +1,8 @@
 # PIVE — Product Intelligence & Commercial Validation Engine
 
-Next.js frontend, FastAPI backend and PostgreSQL, with deterministic scoring and owner-only email/password access. [Accepted PRD](docs/PRD.md) · [Supabase database and Vercel deployment handover](docs/cloud/deployment.md).
+Next.js frontend, FastAPI backend and PostgreSQL, with deterministic scoring, verified email/password accounts and private workspaces. [Accepted PRD](docs/PRD.md) · [Supabase database and Vercel deployment handover](docs/cloud/deployment.md).
+
+Account-management extension: [requirements](docs/auth-release/requirements.md), [release deployment guide](docs/auth-release/deployment.md), [user manual](docs/user-guide/user-manual.md), [printable manual](docs/user-guide/user-manual.html), [field dictionary](docs/user-guide/field-dictionary.csv) and [test pack](docs/auth-release/testing/README.md). Earlier milestone descriptions below are historical records; the new release adds verified signup and email password recovery.
 
 The Supabase database has been built in a dedicated PIVE project. Vercel deployment is owner-managed: import this repository at root `.` and follow the handover for private environment variables and first-owner setup. Local Docker instructions and historical milestone records follow below.
 

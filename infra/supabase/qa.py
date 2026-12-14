@@ -21,7 +21,7 @@ def main():
   with engine.begin() as conn:
    conn.exec_driver_sql('CREATE TABLE public.keep_me (id integer PRIMARY KEY)');conn.exec_driver_sql('INSERT INTO public.keep_me VALUES (7)');acl=conn.scalar(text("SELECT nspacl::text FROM pg_namespace WHERE nspname='public'"))
    result=install(conn,reuse_local_role=True,schedule=False)
-   assert result['tables_with_RLS']==40 and result['schema_revision']=='0007_serverless_runtime';checks.append('All40 tables installed in private pive schema with RLS')
+   assert result['tables_with_RLS']==41 and result['schema_revision']=='0008_account_auth';checks.append('All41 tables installed in private pive schema with RLS')
    assert conn.scalar(text('SELECT id FROM public.keep_me'))==7;assert conn.scalar(text("SELECT nspacl::text FROM pg_namespace WHERE nspname='public'"))==acl;checks.append('Existing public data and schema privileges unchanged')
    for role in ['anon','authenticated','service_role']:
     with conn.begin_nested():
@@ -64,6 +64,29 @@ def main():
     created=client.post('/api/v1/ideas',json=body);assert created.status_code==200,created.text
     assert len(client.get('/api/v1/portfolio').json()['items'])==1;checks.append('Authenticated API writes and reads preserve owner scope through private schema')
     client.headers['Origin']='https://wrong.example.test';assert client.post('/api/v1/ideas',json=body).status_code==403;checks.append('Serverless same-origin/CSRF protection remains enforced')
+    from urllib.parse import urlsplit,parse_qs
+    messages=[];app.state.auth_mailer=lambda email,purpose,link:messages.append((email,purpose,link))
+    client.headers['Origin']='https://pive.example.test'
+    assert client.post('/api/v1/auth/signup',json={'email':'second-cloud-qa@example.test','password':'  Test123!  '}).status_code==202
+    raw=parse_qs(urlsplit(messages[-1][2]).fragment)['token'][0]
+    activated=client.post('/api/v1/auth/verify-email',json={'token':raw});assert activated.status_code==200,activated.text
+    checks.append('Runtime role can lock and consume verification challenge through private-schema API')
+    assert client.post('/api/v1/auth/verify-email',json={'token':raw}).status_code==400
+    login=client.post('/api/v1/auth/session',json={'email':'second-cloud-qa@example.test','password':'Test123!'});assert login.status_code==200
+    assert client.get('/api/v1/portfolio').json()['items']==[];checks.append('Verified second account has isolated empty portfolio')
+    assert client.post('/api/v1/auth/forgot-password',json={'email':'second-cloud-qa@example.test'}).status_code==202
+    raw=parse_qs(urlsplit(messages[-1][2]).fragment)['token'][0]
+    with runtime.begin() as conn:
+     try:
+      with conn.begin_nested():conn.exec_driver_sql('UPDATE pive.auth_challenges SET id=id')
+     except DBAPIError:checks.append('Minimal row-lock UPDATE grant cannot modify immutable auth challenges')
+     else:raise AssertionError('Auth challenge unexpectedly mutable')
+    def concurrent_reset(_):
+     with TestClient(app,base_url='https://pive.example.test') as other:
+      return other.post('/api/v1/auth/reset-password',json={'token':raw,'new_password':'Other123!'},headers={'Origin':'https://pive.example.test'}).status_code
+    with ThreadPoolExecutor(max_workers=2) as pool:statuses=list(pool.map(concurrent_reset,range(2)))
+    assert sorted(statuses)==[200,400],statuses;checks.append('Concurrent PostgreSQL reset consumes one token exactly once')
+    assert client.get('/api/v1/auth/session').status_code==401;checks.append('Password reset revokes prior session in private schema')
   finally:api_module.engine_for=original_factory
   print(json.dumps({'passed':len(checks),'failed':0,'checks':checks,'real_supabase_access':False,'local_disposable_database':True,'pg_cron_account_test':'pending actual project access'}))
  finally:

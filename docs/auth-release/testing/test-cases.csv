@@ -1,0 +1,34 @@
+id,area,input_and_steps,expected_result,executable_reference
+AUTH-01,Legacy login,Existing fictional owner and legacy lowercase password,Successful login without forcing a password change,frontend/tests/m1.spec.ts
+AUTH-02,Signup policy,"New email; QaPass1!; matching confirmation",Verification message sent; account requires email verification,frontend/tests/auth.spec.ts
+AUTH-03,Password rules,"Try seven characters or omit uppercase/lowercase/number/special",Each invalid password rejected with a useful validation message,frontend/tests/auth.spec.ts
+AUTH-04,Boundary whitespace,"Signup password with two spaces before and after QaPass1!",Boundary spaces trimmed consistently; trimmed password logs in,frontend/tests/auth.spec.ts
+AUTH-05,Email verification,Follow captured fictional verification link,Verification succeeds; token removed from address bar; replay rejected,frontend/tests/auth.spec.ts
+AUTH-06,Unverified login,Try new account before following verification link,No authenticated workspace is granted,frontend/tests/auth.spec.ts
+AUTH-07,Duplicate signup,Submit registered email again,Generic response; no duplicate account and no account takeover,frontend/tests/auth.spec.ts
+AUTH-08,Change password,Wrong current password then correct current password and valid new password,Wrong password rejected; valid change revokes sessions and requires login,frontend/tests/auth.spec.ts
+AUTH-09,Forgot password,Registered email and nonexistent email,Same generic acknowledgement; registered account receives recovery link,frontend/tests/auth.spec.ts
+AUTH-10,Reset password,Follow captured reset link and set ResetPw3!,Reset succeeds; old password fails; new password works; link replay rejected,frontend/tests/auth.spec.ts
+AUTH-11,Invalid link,Open reset link with nonexistent token and replay used verification link,Clear invalid or expired message; no account access,frontend/tests/auth.spec.ts
+AUTH-12,Tenant isolation,Create idea as new user; inspect legacy owner's portfolio and direct record endpoint,Each account sees only its own records; foreign record access rejected,frontend/tests/auth.spec.ts
+AUTH-13,CSRF,Send cross-origin signup/login and protected mutation request,Request rejected; no account or password mutation,frontend/tests/auth.spec.ts
+AUTH-14,Mobile authentication,390 by844 viewport signup/login/recovery screens,Controls remain usable without horizontal overflow,frontend/tests/auth.spec.ts
+APP-01,Portfolio and brief,Create fictional electrical-engineering template offer,Offer appears in portfolio; original structured fields preserved,frontend/tests/m1.spec.ts
+APP-02,Evidence import,Upload one valid fictional monthly-search JSON row,Preview shows one valid row; commit creates pending evidence,frontend/tests/m1.spec.ts
+APP-03,Evidence review,Approve source with documented verification reason,Immutable review recorded; approved evidence available to scoring,frontend/tests/m1.spec.ts
+APP-04,Scorecard,Calculate using 2000 qualified monthly searches only,Demand level4/5; other nine criteria Unknown; snapshot saved,frontend/tests/m1.spec.ts
+APP-05,Decision gates,Attempt GO_SCALE with missing evidence then choose PARK,GO_SCALE blocked; PARK recorded separately from computed score,frontend/tests/m1.spec.ts
+APP-06,Settings and logout,Open settings and audit; log out; reload,Retention and audit visible; logged-out workspace remains protected,frontend/tests/m1.spec.ts
+APP-07,Research,Approve mock extraction and inspect pending claims,No live provider call; reviewed evidence remains owner-controlled,frontend/tests/m2.spec.ts
+APP-08,Idea refinement,Accept wording suggestion then distinct audience variant,Wording does not change score; variant creates separate offer version,frontend/tests/m2.spec.ts
+APP-09,Research plan,Approve manual source plan with zero cost,Plan saved without dispatching connector,frontend/tests/m3.spec.ts
+APP-10,Trends validation,Import index101 then valid25 and less-than1,Out-of-range row rejected; valid normalized context shown without becoming buyer counts,frontend/tests/m3.spec.ts
+APP-11,Search qualification,Import2000 qualified searches and review overlap,Promotion creates pending evidence rather than an automatically approved claim,frontend/tests/m3.spec.ts
+APP-12,Competitor context,Record advertised price499INR and period notes,Observation shown as advertised price; not evidence of paid sales,frontend/tests/m3.spec.ts
+APP-13,Experiment planning,Create two fictional authorized prospective plans,Budget/exposure/refund policies and cohort are frozen for reconciliation,frontend/tests/m5.spec.ts
+APP-14,Financial reconciliation,Import fictional visits/orders/costs with pseudonymous buyer refs,Matched metrics reconcile; unmatched and unresolved items remain explicit,frontend/tests/m5.spec.ts
+APP-15,Payment test events,Signed fictional capture; replay; partial refund; mapping,Signature checked; replay deduplicated; net totals reconciled without live API call,frontend/tests/m6.spec.ts
+APP-16,HTTPS access,Independent localhost3443 staging login and cross-origin requests,Secure HttpOnly SameSite cookie; invalid origin/CSRF rejected; integrations disabled,frontend/tests/m7.spec.ts
+APP-17,Outcome calibration,Register forecast; link synthetic30day outcome; generate reportv1/v2,Versioned descriptive report and export; original scores unchanged,frontend/tests/m8.spec.ts
+APP-18,Retention limits,Inspect calibration90day outcome availability,Unavailable due to retention is explicit; no reconstructed permanent history,frontend/tests/m8.spec.ts
+APP-19,Responsive layout,Repeat research/market/analytics/calibration journeys at390px,No horizontal overflow and essential controls remain visible,frontend/tests/m2.spec.ts through m8.spec.ts

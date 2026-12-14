@@ -1,0 +1,35 @@
+# Merge after repository-root compose.yaml; use a separate -p pive-auth-qa.
+services:
+  migrate:
+    volumes: ['.:/workspace:ro']
+    working_dir: /workspace
+  api:
+    volumes: ['.:/workspace:ro']
+    working_dir: /workspace
+    environment:
+      PIVE_ORIGIN: http://localhost:43100
+      PIVE_N8N_CALLBACK_SECRET: fictional-m8-qa-callback-secret-at-least32bytes
+      PIVE_RAZORPAY_TEST_ENABLED: 'true'
+      PIVE_RAZORPAY_TEST_ACCOUNT: acc_Fictional
+      PIVE_RAZORPAY_TEST_WEBHOOK_SECRET: fictional-m6-test-secret-with-32-characters
+      PIVE_RAZORPAY_TEST_API_ENABLED: 'false'
+      PIVE_SMTP_HOST: auth-mail
+      PIVE_SMTP_PORT: '1025'
+      PIVE_SMTP_SECURITY: local
+      PIVE_AUTH_TEST_EMAIL: 'true'
+      PIVE_SMTP_FROM: qa-no-reply@example.test
+  frontend:
+    # Development-only container; generated cache is disposable memory.
+    user: '0:0'
+    ports: !override ['127.0.0.1:43100:3000']
+    tmpfs: ['/app/.next:size=256m,mode=1777']
+    volumes:
+      - ./frontend/app:/app/app:ro
+      - ./frontend/next.config.mjs:/app/next.config.mjs:ro
+    command: ['npm','run','dev','--','--hostname','0.0.0.0']
+  auth-mail:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    command: ['python','/qa/smtp_sink.py']
+    volumes: ['./docs/auth-release/testing/harness/smtp_sink.py:/qa/smtp_sink.py:ro']
+    ports: ['127.0.0.1:8025:8025']
+    networks: [data, web]

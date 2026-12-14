@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Asia/Calcutta",
+  "application_browser_tests": 12,
+  "manual_browser_tests": 1,
+  "total_playwright_tests": 13,
+  "failed_final_tests": 0,
+  "granular_case_inventory": 33,
+  "case_inventory_is_not_independent_test_count": true,
+  "fictional_data_only": true,
+  "http_qa_origin": "http://localhost:43100",
+  "https_qa_origin": "https://localhost:43143",
+  "production_tested": false,
+  "real_email_delivery_tested": false,
+  "original_m7_staging_modified": false,
+  "main_local_database_modified": false,
+  "remote_database_modified_by_browser_qa": false,
+  "temporary_tls_proxy_stopped": true,
+  "http_qa_restored": true,
+  "raw_tokens_or_traces_published": false
+}

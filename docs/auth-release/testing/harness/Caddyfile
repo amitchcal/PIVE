@@ -1,0 +1,10 @@
+{
+ admin off
+ auto_https disable_redirects
+ skip_install_trust
+}
+https://localhost:8443 {
+ tls internal
+ header Strict-Transport-Security "max-age=300"
+ reverse_proxy frontend:3000
+}

@@ -1,5 +1,7 @@
 # Supabase and Vercel handover
 
+The account-management release supersedes this initial owner-only hosting snapshot: see [current deployment handover](../auth-release/deployment.md) and [release report](../auth-release/completion-report.md). Initial setup observations below remain historical.
+
 Status: 13 December 2026. Supabase schema built; Vercel deployment is reserved for the owner. This hosting adaptation follows the owner's request and does not change the scoring requirements.
 
 ## Actual database
