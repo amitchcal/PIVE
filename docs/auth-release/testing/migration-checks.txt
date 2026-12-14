@@ -1,4 +1,4 @@
 time="2026-12-14T05:29:26+05:30" level=warning msg="Found orphan containers (pive-m8-qa-auth-mail-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
- Container pive-m8-qa-migrate-run-d7f01c0e7013 Creating 
- Container pive-m8-qa-migrate-run-d7f01c0e7013 Created 
+ Container pive-m8-qa-migrate-run-d7f01c0e7013 Creating
+ Container pive-m8-qa-migrate-run-d7f01c0e7013 Created
 {"checks": ["PostgreSQL initial upgrade", "Disposable schema downgrade", "Schema re-upgrade to41 tables", "Cloud-only downgrade preserves39 domain tables", "Cloud additive re-upgrade"], "passed": 5, "failed": 0, "application_database_touched": false}
